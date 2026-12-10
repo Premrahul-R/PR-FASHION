@@ -1,0 +1,5570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PR FASHION</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================================================
+   PR FASHION — SINGLE FILE
+   HTML + CSS + JAVASCRIPT
+   ========================================================= */
+
+:root {
+    --bg: #080b18;
+    --bg2: #0d1122;
+    --card: #11172a;
+    --card2: #151c32;
+    --text: #f5f3ff;
+    --muted: #9ca3b7;
+    --line: rgba(255,255,255,0.10);
+    --purple: #8b5cf6;
+    --purple-light: #a78bfa;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Montserrat", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+button,
+input,
+textarea {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 86px;
+    z-index: 1000;
+
+    background: rgba(8,11,24,0.78);
+    border-bottom: 1px solid rgba(246,242,251,0.08);
+
+    backdrop-filter: blur(10px);
+
+    padding: 0;
+}
+
+header > nav {
+    width: 92%;
+    max-width: 1400px;
+    height: 100%;
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding-top: 8px;
+}
+
+
+/* =========================================================
+   LOGO
+   ========================================================= */
+
+header .logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: auto;
+    margin-top: 0;
+    padding: 0;
+    gap: 0;
+
+    cursor: pointer;
+}
+
+header .logo-mark {
+    width: auto;
+    height: auto;
+
+    border: 0;
+
+    color: var(--text);
+
+    font-family: "Playfair Display", serif;
+
+    font-size: 42px;
+    line-height: 34px;
+
+    letter-spacing: -7px;
+
+    margin-right: 6px;
+}
+
+header .logo-name {
+    margin-top: 6px;
+
+    font-family: "Playfair Display", serif;
+
+    font-size: 10px;
+    letter-spacing: 4px;
+
+    color: var(--text);
+}
+
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+
+header .nav-links {
+    display: flex;
+    align-items: center;
+
+    gap: 55px;
+
+    margin-left: auto;
+    margin-right: 80px;
+
+    padding: 0;
+
+    position: static;
+
+    width: auto;
+
+    background: transparent;
+    border: 0;
+
+    list-style: none;
+}
+
+header .nav-links a {
+    position: relative;
+
+    color: var(--text);
+
+    font-size: 14px;
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    font-weight: 400;
+
+    transition: 0.3s;
+}
+
+header .nav-links a:hover {
+    opacity: 0.7;
+}
+
+header .nav-links a.active::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: -12px;
+
+    width: 100%;
+    height: 1px;
+
+    background: var(--text);
+}
+
+
+/* =========================================================
+   HEADER ICONS
+   ========================================================= */
+
+header .nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+header .icon-btn {
+    width: 24px;
+    height: 28px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+
+    background: transparent;
+    border: 0;
+
+    color: var(--text);
+
+    cursor: pointer;
+
+    padding: 0;
+
+    font-size: initial;
+}
+
+header .icon-btn:hover {
+    opacity: 0.7;
+
+    border: 0;
+
+    background: transparent;
+}
+
+
+/* SEARCH ICON */
+
+header .search {
+    width: 21px;
+    height: 21px;
+
+    border: 1.5px solid var(--text);
+
+    border-radius: 50%;
+
+    position: relative;
+}
+
+header .search::after {
+    content: "";
+
+    position: absolute;
+
+    width: 8px;
+    height: 1.5px;
+
+    background: var(--text);
+
+    right: -6px;
+    bottom: -2px;
+
+    transform: rotate(45deg);
+}
+
+
+/* USER ICON */
+
+header .user {
+    width: 21px;
+    height: 21px;
+
+    position: relative;
+
+    display: block;
+}
+
+header .user::before {
+    content: "";
+
+    position: absolute;
+
+    width: 8px;
+    height: 8px;
+
+    border: 1.5px solid var(--text);
+
+    border-radius: 50%;
+
+    left: 6px;
+    top: 0;
+}
+
+header .user::after {
+    content: "";
+
+    position: absolute;
+
+    width: 18px;
+    height: 9px;
+
+    border: 1.5px solid var(--text);
+
+    border-bottom: none;
+
+    border-radius: 12px 12px 0 0;
+
+    bottom: 0;
+    left: 1px;
+}
+
+
+/* BAG ICON */
+
+header .bag {
+    width: 20px;
+    height: 19px;
+
+    border: 1.5px solid var(--text);
+
+    border-radius: 2px;
+
+    position: relative;
+
+    display: block;
+}
+
+header .bag::before {
+    content: "";
+
+    position: absolute;
+
+    width: 8px;
+    height: 7px;
+
+    border: 1.5px solid var(--text);
+
+    border-bottom: none;
+
+    border-radius: 8px 8px 0 0;
+
+    left: 4px;
+    top: -7px;
+}
+
+header .bag-icon {
+    position: relative;
+}
+
+header .cart-count {
+    position: absolute;
+
+    top: -5px;
+    right: -8px;
+
+    min-width: 17px;
+    height: 17px;
+
+    padding: 0 4px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--purple);
+
+    color: white;
+
+    border-radius: 50%;
+
+    font-size: 9px;
+    font-weight: 700;
+}
+
+
+/* MOBILE MENU */
+
+header .menu-btn {
+    display: none;
+
+    background: transparent;
+    border: none;
+
+    color: var(--text);
+
+    font-size: 28px;
+
+    cursor: pointer;
+
+    padding: 0;
+}
+
+
+/* =========================================================
+   PANELS
+   ========================================================= */
+
+.search-panel,
+.mini-panel {
+    position: fixed;
+
+    top: 100px;
+    right: 5%;
+
+    width: 340px;
+
+    padding: 24px;
+
+    background: var(--bg2);
+
+    border: 1px solid var(--line);
+
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+
+    z-index: 999;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(-10px);
+
+    transition: 0.3s;
+}
+
+.search-panel.open,
+.mini-panel.open {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translateY(0);
+}
+
+.panel-title {
+    font-size: 11px;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 18px;
+}
+
+.search-form {
+    display: flex;
+
+    border-bottom: 1px solid var(--line);
+}
+
+.search-form input {
+    width: 100%;
+
+    padding: 12px 0;
+
+    border: 0;
+
+    outline: 0;
+
+    background: transparent;
+
+    color: white;
+
+    font-size: 13px;
+}
+
+.search-form button {
+    border: 0;
+
+    background: transparent;
+
+    color: white;
+}
+
+.panel-message {
+    margin-top: 15px;
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+    line-height: 1.7;
+}
+
+.bag-items {
+    max-height: 250px;
+
+    overflow-y: auto;
+}
+
+.bag-item {
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 13px 0;
+
+    border-bottom: 1px solid var(--line);
+
+    font-size: 11px;
+}
+
+.bag-item span:last-child {
+    color: var(--purple-light);
+}
+
+.empty-bag {
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.hero {
+    min-height: 100vh;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    padding: 130px 8% 70px;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 70% 45%,
+            rgba(124,58,237,0.14),
+            transparent 35%
+        ),
+        var(--bg);
+}
+
+.hero-content {
+    width: 55%;
+
+    position: relative;
+
+    z-index: 5;
+}
+
+.eyebrow {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 25px;
+
+    color: var(--purple-light);
+
+    font-size: 10px;
+
+    letter-spacing: 4px;
+}
+
+.eyebrow span {
+    width: 45px;
+    height: 1px;
+
+    background: var(--purple);
+}
+
+.hero h1 {
+    font-family: "Playfair Display", serif;
+
+    font-size: clamp(55px,8vw,110px);
+
+    line-height: 0.95;
+
+    letter-spacing: -4px;
+}
+
+.tagline {
+    margin-top: 22px;
+
+    font-size: 13px;
+
+    letter-spacing: 5px;
+
+    font-weight: 500;
+}
+
+.description {
+    max-width: 440px;
+
+    margin-top: 25px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    line-height: 1.9;
+}
+
+.shop-btn {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 30px;
+
+    margin-top: 35px;
+
+    padding: 15px 22px;
+
+    border: 1px solid var(--text);
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+
+    transition: 0.3s;
+}
+
+.shop-btn:hover {
+    background: white;
+
+    color: var(--bg);
+}
+
+.shop-btn span {
+    font-size: 18px;
+}
+
+.hero-image {
+    position: absolute;
+
+    right: 5%;
+    top: 12%;
+
+    width: 48%;
+    height: 75%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-image img {
+    max-width: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+
+    filter: drop-shadow(
+        0 30px 50px rgba(0,0,0,0.5)
+    );
+}
+
+.side-text {
+    position: absolute;
+
+    right: 25px;
+    top: 50%;
+
+    transform: rotate(90deg);
+
+    color: rgba(255,255,255,0.3);
+
+    font-size: 9px;
+
+    letter-spacing: 5px;
+}
+
+.slider {
+    position: absolute;
+
+    right: 7%;
+    bottom: 55px;
+
+    display: flex;
+
+    gap: 8px;
+}
+
+.slider span {
+    width: 25px;
+    height: 1px;
+
+    background: rgba(255,255,255,0.25);
+}
+
+.slider span:first-child {
+    background: white;
+}
+
+
+/* =========================================================
+   SCROLL DOWN
+   ========================================================= */
+
+.scroll-down {
+    position: absolute;
+
+    bottom: 28px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: 20;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    font-size: 10px;
+
+    letter-spacing: 4px;
+
+    white-space: nowrap;
+
+    transition:
+        opacity 0.35s ease,
+        visibility 0.35s ease;
+}
+
+.scroll-down.hide {
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+}
+
+.mouse {
+    width: 18px;
+    height: 29px;
+
+    border: 1px solid var(--text);
+
+    border-radius: 12px;
+
+    position: relative;
+}
+
+.mouse::after {
+    content: "";
+
+    width: 2px;
+    height: 6px;
+
+    background: var(--text);
+
+    position: absolute;
+
+    left: 7px;
+    top: 5px;
+
+    animation: mouseScroll 1.5s infinite;
+}
+
+@keyframes mouseScroll {
+
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(10px);
+        opacity: 0;
+    }
+
+}
+
+
+/* =========================================================
+   GENERAL SECTIONS
+   ========================================================= */
+
+.section {
+    padding: 110px 8%;
+}
+
+.section-label {
+    color: var(--purple-light);
+
+    font-size: 10px;
+
+    letter-spacing: 4px;
+
+    margin-bottom: 18px;
+}
+
+.section h2 {
+    font-family: "Playfair Display", serif;
+
+    font-size: clamp(40px,5vw,65px);
+
+    margin-bottom: 50px;
+}
+
+
+/* =========================================================
+   SHOP CARDS
+   ========================================================= */
+
+.cards {
+    display: grid;
+
+    grid-template-columns: repeat(3,1fr);
+
+    gap: 20px;
+}
+
+.card {
+    position: relative;
+
+    box-sizing: border-box;
+
+    height: 360px;
+    min-height: 360px;
+
+    padding: 30px;
+
+    border: 1px solid rgba(255,255,255,0.14);
+
+    color: white;
+
+    overflow: hidden;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    transition:
+        transform 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+
+/* =========================================================
+   SHOP CARD BACKGROUNDS
+   ========================================================= */
+
+.cards .card:nth-child(1) {
+
+    background-image:
+        linear-gradient(
+            to top,
+            rgba(0,0,0,0.82) 0%,
+            rgba(0,0,0,0.42) 45%,
+            rgba(0,0,0,0.12) 100%
+        ),
+        url("MEN'S-WEAR-BG-image.png");
+
+}
+
+.cards .card:nth-child(2) {
+
+    background-image:
+        linear-gradient(
+            to top,
+            rgba(0,0,0,0.82) 0%,
+            rgba(0,0,0,0.42) 45%,
+            rgba(0,0,0,0.12) 100%
+        ),
+        url("WOMEN'S-WEAR-BG-image.png");
+
+}
+
+.cards .card:nth-child(3) {
+
+    background-image:
+        linear-gradient(
+            to top,
+            rgba(0,0,0,0.82) 0%,
+            rgba(0,0,0,0.42) 45%,
+            rgba(0,0,0,0.12) 100%
+        ),
+        url("NEW-ARRIVALS-BG-image.png");
+
+}
+
+
+/* SHOP CARD OVERLAY */
+
+.card::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(139,92,246,0.08),
+            transparent 50%
+        );
+
+    transition: 0.4s;
+
+    pointer-events: none;
+
+}
+
+.card:hover {
+
+    transform: translateY(-8px);
+
+    border-color: rgba(255,255,255,0.14);
+
+    box-shadow:
+        0 25px 55px rgba(0,0,0,0.45);
+
+}
+
+.card:hover::before {
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(139,92,246,0.18),
+            transparent 60%
+        );
+
+}
+
+
+/* SHOP CARD TITLE */
+
+.card h3 {
+
+    position: absolute;
+
+    left: 30px;
+    bottom: 64px;
+
+    z-index: 2;
+
+    font-family: "Playfair Display", serif;
+
+    font-size: 34px;
+
+    font-weight: 600;
+
+    color: #ffffff;
+
+    text-shadow:
+        0 3px 15px rgba(0,0,0,0.65);
+
+}
+
+
+/* EXPLORE */
+
+.shop-card::after {
+
+    content: "EXPLORE →";
+
+    position: absolute;
+
+    bottom: 30px;
+    left: 30px;
+
+    z-index: 3;
+
+    color: #ffffff;
+
+    font-size: 9px;
+
+    letter-spacing: 3px;
+
+    font-weight: 600;
+
+    text-shadow:
+        0 2px 10px rgba(0,0,0,0.8);
+
+}
+
+
+/* =========================================================
+   COLLECTIONS
+   ========================================================= */
+
+.collection-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4,1fr);
+
+    gap: 15px;
+}
+
+.collection-item {
+    width: 100%;
+    min-height: 220px;
+    position: relative;
+    overflow: hidden;
+    text-align: left;
+    font: inherit;
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    align-items: flex-end;
+    padding: 25px;
+    border: 1px solid var(--line);
+    background: var(--bg2);
+    isolation: isolate;
+    transition: 0.4s;
+}
+
+.collection-card-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    z-index: -2;
+    transition: transform 0.5s ease;
+}
+
+.collection-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(0,0,0,0.08) 0%,
+        rgba(0,0,0,0.18) 38%,
+        rgba(0,0,0,0.82) 100%
+    );
+    z-index: -1;
+}
+
+.collection-item:hover .collection-card-image {
+    transform: scale(1.06);
+}
+
+.collection-item:hover {
+    transform: translateY(-6px);
+
+    border-color: var(--purple);
+}
+
+.collection-item h3 {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-family: "Playfair Display", serif;
+    font-size: 25px;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.65);
+}
+
+
+/* =========================================================
+   ABOUT
+   ========================================================= */
+
+.about-section {
+    background: var(--bg2);
+}
+
+.about-content {
+    max-width: 800px;
+}
+
+.about-content p {
+    color: var(--muted);
+
+    font-size: 18px;
+
+    line-height: 2;
+}
+
+
+/* =========================================================
+   CONTACT — SIMPLE PR FASHION DESIGN
+   ========================================================= */
+
+.contact-section {
+    background: var(--bg);
+
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+
+.contact-container {
+    max-width: 1000px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 70px;
+
+    align-items: start;
+}
+
+
+/* =========================================================
+   LEFT SIDE
+   ========================================================= */
+
+.contact-info {
+    max-width: 430px;
+}
+
+.contact-tag {
+    display: block;
+
+    color: var(--purple-light);
+
+    font-size: 9px;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 15px;
+}
+
+.contact-info h2 {
+    font-family: "Playfair Display", serif;
+
+    font-size: 55px;
+
+    font-weight: 500;
+
+    line-height: 1;
+
+    margin-bottom: 18px;
+}
+
+.contact-description {
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+    max-width: 380px;
+
+    margin-bottom: 28px;
+}
+
+
+/* =========================================================
+   CONTACT DETAILS
+   ========================================================= */
+
+.contact-info-list {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 16px;
+}
+
+.contact-info-item {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid var(--line);
+}
+
+.contact-icon {
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--line);
+
+    color: var(--purple-light);
+
+    font-size: 12px;
+
+    flex-shrink: 0;
+}
+
+.contact-info-item span {
+    display: block;
+
+    color: var(--purple-light);
+
+    font-size: 7px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 4px;
+}
+
+.contact-info-item a,
+.contact-info-item p {
+    color: var(--text);
+
+    font-size: 11px;
+
+    margin: 0;
+}
+
+.contact-info-item a {
+    transition: 0.3s;
+}
+
+.contact-info-item a:hover {
+    color: var(--purple-light);
+}
+
+
+/* =========================================================
+   SOCIAL LINKS
+   ========================================================= */
+
+.contact-socials {
+    display: flex;
+
+    gap: 8px;
+
+    margin-top: 20px;
+}
+
+.contact-socials a {
+    width: 32px;
+    height: 32px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--line);
+
+    color: var(--muted);
+
+    font-size: 8px;
+
+    transition: 0.3s;
+}
+
+.contact-socials a:hover {
+    background: var(--white);
+
+    color: var(--bg);
+
+    border-color: var(--white);
+}
+
+
+/* =========================================================
+   RIGHT SIDE — SIMPLE FORM
+   ========================================================= */
+
+.contact-form-box {
+    width: 100%;
+
+    padding: 0;
+
+    background: transparent;
+
+    border: none;
+}
+
+.form-top {
+    margin-bottom: 22px;
+}
+
+.form-top span {
+    display: block;
+
+    color: var(--purple-light);
+
+    font-size: 7px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 7px;
+}
+
+.form-top h3 {
+    font-family: "Playfair Display", serif;
+
+    font-size: 28px;
+
+    font-weight: 500;
+
+    margin: 0;
+}
+
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.contact-form {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 18px;
+}
+
+.form-row {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 20px;
+}
+
+.contact-field {
+    width: 100%;
+}
+
+.contact-field label {
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 7px;
+
+    letter-spacing: 1.5px;
+
+    margin-bottom: 5px;
+
+    text-transform: uppercase;
+}
+
+.contact-field input,
+.contact-field textarea {
+    width: 100%;
+
+    padding: 10px 0;
+
+    background: transparent;
+
+    border: none;
+
+    border-bottom: 1px solid var(--line);
+
+    outline: none;
+
+    border-radius: 0;
+
+    color: var(--white);
+
+    font-family: "Montserrat", sans-serif;
+
+    font-size: 11px;
+
+    transition: 0.3s;
+}
+
+.contact-field input:focus,
+.contact-field textarea:focus {
+    border-bottom-color: var(--purple-light);
+}
+
+.contact-field input::placeholder,
+.contact-field textarea::placeholder {
+    color: rgba(156,163,183,0.55);
+}
+
+.contact-field textarea {
+    min-height: 80px;
+
+    resize: vertical;
+}
+
+
+/* =========================================================
+   SEND BUTTON
+   ========================================================= */
+
+.contact-submit {
+    align-self: flex-start;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 11px 18px;
+
+    background: var(--white);
+
+    color: var(--bg);
+
+    border: none;
+
+    font-size: 7px;
+
+    font-weight: 600;
+
+    letter-spacing: 2px;
+
+    transition: 0.3s;
+}
+
+.contact-submit span {
+    font-size: 14px;
+
+    line-height: 1;
+}
+
+.contact-submit:hover {
+    background: var(--purple);
+
+    color: var(--white);
+}
+
+
+/* =========================================================
+   CATEGORY PAGE
+   ========================================================= */
+
+#categoryPage {
+    display: none;
+}
+
+#categoryPage.show {
+    display: block;
+}
+
+.category-page {
+    min-height: 100vh;
+
+    padding: 130px 7% 80px;
+
+    background:
+        radial-gradient(
+            circle at 80% 20%,
+            rgba(139,92,246,0.12),
+            transparent 30%
+        ),
+        var(--bg);
+}
+
+.category-top {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 30px;
+
+    margin-bottom: 55px;
+}
+
+.back-btn {
+    padding: 13px 20px;
+
+    border: 1px solid var(--line);
+
+    background: transparent;
+
+    color: white;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background: white;
+
+    color: var(--bg);
+}
+
+.category-heading {
+    text-align: center;
+
+    flex: 1;
+}
+
+.category-heading .small-title {
+    color: var(--purple-light);
+
+    font-size: 10px;
+
+    letter-spacing: 4px;
+
+    margin-bottom: 15px;
+}
+
+.category-heading h1 {
+    font-family: "Playfair Display", serif;
+
+    font-size: clamp(42px,6vw,75px);
+}
+
+.category-heading p {
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+    margin-top: 15px;
+}
+
+
+/* =========================================================
+   CATEGORY TABS
+   ========================================================= */
+
+.category-tabs {
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-bottom: 45px;
+}
+
+.category-tab {
+    padding: 12px 19px;
+
+    border: 1px solid var(--line);
+
+    background: transparent;
+
+    color: var(--muted);
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+
+    transition: 0.3s;
+}
+
+.category-tab:hover,
+.category-tab.active {
+    background: white;
+
+    border-color: white;
+
+    color: var(--bg);
+}
+
+
+/* =========================================================
+   PRODUCTS
+   ========================================================= */
+
+.product-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4,1fr);
+
+    gap: 22px;
+}
+
+.product-card {
+    background: var(--card);
+
+    border: 1px solid var(--line);
+
+    overflow: hidden;
+
+    transition: 0.4s;
+}
+
+.product-card:hover {
+    transform: translateY(-7px);
+
+    border-color: rgba(167,139,250,0.45);
+}
+
+.product-image {
+    height: 300px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background: var(--bg);
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    object-position: center;
+
+    display: block;
+
+    position: relative;
+
+    z-index: 1;
+
+    filter: none;
+
+    image-rendering: auto;
+
+    transition: transform 0.4s ease;
+}
+
+.product-image::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 2;
+
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(8,11,24,0.18) 0%,
+            transparent 12%,
+            transparent 86%,
+            rgba(8,11,24,0.20) 100%
+        ),
+        linear-gradient(
+            to right,
+            rgba(8,11,24,0.10) 0%,
+            transparent 10%,
+            transparent 90%,
+            rgba(8,11,24,0.10) 100%
+        );
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.02);
+}
+
+.product-image span,
+.product-image small {
+    display: none !important;
+}
+
+.product-info {
+    padding: 20px;
+}
+
+.product-category {
+    color: var(--purple-light);
+
+    font-size: 8px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 8px;
+}
+
+.product-name {
+    font-size: 13px;
+
+    font-weight: 500;
+
+    margin-bottom: 10px;
+}
+
+.product-bottom {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+}
+
+.product-price {
+    font-size: 12px;
+
+    color: var(--muted);
+}
+
+.add-btn {
+    padding: 9px 12px;
+
+    border: 1px solid var(--line);
+
+    background: transparent;
+
+    color: white;
+
+    font-size: 8px;
+
+    letter-spacing: 1px;
+
+    transition: 0.3s;
+}
+
+.add-btn:hover {
+    background: white;
+
+    color: var(--bg);
+}
+
+
+/* =========================================================
+   CATEGORY BOTTOM
+   ========================================================= */
+
+.category-bottom {
+    text-align: center;
+
+    margin-top: 70px;
+
+    padding-top: 30px;
+
+    border-top: 1px solid var(--line);
+
+    color: var(--muted);
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+footer {
+    padding: 35px 8%;
+
+    border-top: 1px solid var(--line);
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    color: var(--muted);
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width:1000px) {
+
+    header .nav-links {
+        gap: 25px;
+
+        margin-right: 30px;
+    }
+
+    .hero-content {
+        width: 65%;
+    }
+
+    .hero-image {
+        opacity: 0.45;
+
+        width: 65%;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .collection-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(3,1fr);
+    }
+
+    .contact-container {
+        max-width: 900px;
+
+        gap: 45px;
+    }
+
+}
+
+
+@media (max-width:768px) {
+
+    header {
+        height: 72px;
+    }
+
+    header > nav {
+        width: 90%;
+
+        padding-top: 0;
+    }
+
+    header .logo-mark {
+        font-size: 36px;
+
+        line-height: 30px;
+    }
+
+    header .logo-name {
+        font-size: 9px;
+
+        letter-spacing: 3px;
+    }
+
+    header .menu-btn {
+        display: block;
+    }
+
+    header .nav-icons {
+        display: none;
+    }
+
+    header .nav-links {
+        position: fixed;
+
+        top: 72px;
+
+        right: -100%;
+
+        left: auto;
+
+        width: 78%;
+
+        height: calc(100vh - 72px);
+
+        margin: 0;
+
+        display: flex;
+
+        flex-direction: column;
+
+        justify-content: center;
+
+        gap: 35px;
+
+        padding: 25px;
+
+        background: rgba(8,11,24,0.98);
+
+        backdrop-filter: blur(20px);
+
+        border-left: 1px solid rgba(245,243,255,0.1);
+
+        border-bottom: 0;
+
+        transition: 0.4s;
+    }
+
+    header .nav-links.open {
+        right: 0;
+    }
+
+    header .nav-links a {
+        font-size: 14px;
+    }
+
+    .hero {
+        padding: 120px 7% 80px;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero-image {
+        width: 100%;
+
+        right: -20%;
+
+        opacity: 0.22;
+    }
+
+    .side-text {
+        display: none;
+    }
+
+    .scroll-down {
+        font-size: 8px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        min-height: 300px;
+    }
+
+    .collection-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+
+    /* CONTACT MOBILE */
+
+    .contact-container {
+        grid-template-columns: 1fr;
+
+        gap: 45px;
+
+        max-width: 600px;
+    }
+
+    .contact-info {
+        max-width: 100%;
+    }
+
+    .contact-info h2 {
+        font-size: 48px;
+    }
+
+    .contact-description {
+        max-width: 100%;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+
+        gap: 18px;
+    }
+
+
+    .product-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .product-image {
+        height: 240px;
+    }
+
+    .category-top {
+        align-items: flex-start;
+    }
+
+    .category-heading {
+        text-align: left;
+    }
+
+    .category-heading h1 {
+        font-size: 38px;
+    }
+
+    .search-panel,
+    .mini-panel {
+        width: calc(100% - 30px);
+
+        right: 15px;
+    }
+
+}
+
+
+@media (max-width:600px) {
+
+    .contact-section {
+        padding-top: 70px;
+
+        padding-bottom: 70px;
+    }
+
+    .contact-container {
+        gap: 30px;
+    }
+
+    .contact-info h2 {
+        font-size: 42px;
+
+        letter-spacing: -1px;
+    }
+
+    .contact-description {
+        font-size: 11px;
+
+        line-height: 1.7;
+    }
+
+    .contact-form {
+        gap: 16px;
+    }
+
+    .contact-submit {
+        width: 100%;
+
+        justify-content: space-between;
+    }
+
+}
+
+
+@media (max-width:480px) {
+
+    .header-actions {
+        gap: 0;
+    }
+
+    .hero h1 {
+        font-size: 55px;
+    }
+
+    .tagline {
+        letter-spacing: 3px;
+    }
+
+    .section {
+        padding: 80px 6%;
+    }
+
+    .collection-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr 1fr;
+
+        gap: 10px;
+    }
+
+    .product-image {
+        height: 190px;
+    }
+
+    .product-info {
+        padding: 13px;
+    }
+
+    .product-name {
+        font-size: 11px;
+    }
+
+    .product-bottom {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+    .category-page {
+        padding: 105px 5% 60px;
+    }
+
+    .category-top {
+        flex-direction: column;
+    }
+
+    .category-heading {
+        width: 100%;
+    }
+
+    footer {
+        flex-direction: column;
+
+        gap: 15px;
+
+        text-align: center;
+    }
+
+    .contact-info h2 {
+        font-size: 40px;
+    }
+
+    .contact-form-box {
+        padding: 0;
+    }
+
+    .form-top h3 {
+        font-size: 23px;
+    }
+
+    .contact-icon {
+        width: 30px;
+        height: 30px;
+
+        flex-basis: 30px;
+    }
+
+    .contact-info-item {
+        gap: 9px;
+    }
+
+    .card {
+        min-height: 280px;
+    }
+
+    .card h3 {
+        font-size: 29px;
+
+        left: 24px;
+
+        bottom: 58px;
+    }
+
+    .shop-card::after {
+        left: 24px;
+
+        bottom: 26px;
+    }
+
+}
+
+
+/* =========================================================
+   SHOP CARDS — SLIGHT UPWARD ADJUSTMENT
+   ========================================================= */
+
+#shop .cards {
+    transform: translateY(-20px);
+}
+
+#shop .card {
+    height: 300px;
+
+    min-height: 300px;
+
+    border: none;
+}
+
+
+
+/* =========================================================
+   CONTACT SECTION ONLY — MATCH REFERENCE LAYOUT
+   All rules are scoped to #contact; other sections are untouched.
+   ========================================================= */
+#contact.contact-section {
+    background: var(--bg);
+    padding: 36px 7.2% 40px;
+    min-height: 0;
+    scroll-margin-top: 86px;
+    box-sizing: border-box;
+}
+
+#contact .section-label {
+    color: var(--purple-light);
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin: 0 0 28px;
+}
+
+#contact .contact-reference-heading {
+    font-family: "Playfair Display", serif;
+    color: var(--text);
+    font-size: clamp(54px, 5.2vw, 86px);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -2px;
+    margin: 0 0 48px;
+}
+
+#contact .contact-reference-details {
+    width: 100%;
+    max-width: 1008px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 30px 0 32px;
+}
+
+#contact .contact-reference-details p {
+    color: var(--text);
+    font-size: 18px;
+    line-height: 1.5;
+    margin: 0 0 18px;
+    overflow-wrap: anywhere;
+}
+
+#contact .contact-reference-details p:last-child {
+    margin-bottom: 0;
+}
+
+#contact .contact-reference-details a {
+    color: inherit;
+    text-decoration: none;
+    transition: color .25s ease;
+}
+
+#contact .contact-reference-details a:hover {
+    color: var(--purple-light);
+}
+
+@media (max-width: 768px) {
+    #contact.contact-section {
+        padding: 32px 7% 34px;
+        scroll-margin-top: 72px;
+        box-sizing: border-box;
+    }
+    #contact .contact-reference-heading {
+        font-size: clamp(46px, 9vw, 64px);
+        letter-spacing: -1.5px;
+        margin-bottom: 36px;
+    }
+    #contact .contact-reference-details {
+        padding: 24px 0 26px;
+    }
+    #contact .contact-reference-details p {
+        font-size: 16px;
+        margin-bottom: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    #contact.contact-section {
+        padding: 28px 6% 28px;
+        scroll-margin-top: 72px;
+    }
+    #contact .section-label {
+        font-size: 9px;
+        letter-spacing: 3px;
+        margin-bottom: 22px;
+    }
+    #contact .contact-reference-heading {
+        font-size: 44px;
+        line-height: 1.15;
+        margin-bottom: 30px;
+    }
+    #contact .contact-reference-details {
+        padding: 20px 0 22px;
+    }
+    #contact .contact-reference-details p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+}
+
+
+
+/* =========================================================
+   CONTACT SECTION — COMPACT SPACING OVERRIDE ONLY
+   Other sections are not targeted by these rules.
+   ========================================================= */
+#contact.contact-section {
+    padding: 64px 7.2% 56px !important;
+    min-height: 0 !important;
+    height: auto !important;
+    scroll-margin-top: 100px;
+    box-sizing: border-box;
+}
+
+#contact .section-label {
+    margin-bottom: 30px !important;
+}
+
+#contact .contact-reference-heading {
+    line-height: 1.08;
+    margin-top: 0 !important;
+    margin-bottom: 44px !important;
+}
+
+#contact .contact-reference-details {
+    padding-top: 36px !important;
+    padding-bottom: 38px !important;
+    margin-bottom: 0 !important;
+}
+
+#contact .contact-reference-details p {
+    line-height: 1.45;
+    margin-bottom: 16px !important;
+}
+
+#contact .contact-reference-details p:last-child {
+    margin-bottom: 0 !important;
+}
+
+@media (max-width: 768px) {
+    #contact.contact-section {
+        padding: 48px 7% 42px !important;
+        scroll-margin-top: 82px;
+    }
+    #contact .contact-reference-heading {
+        margin-bottom: 36px !important;
+    }
+    #contact .contact-reference-details {
+        padding-top: 30px !important;
+        padding-bottom: 30px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    #contact.contact-section {
+        padding: 38px 6% 32px !important;
+    }
+    #contact .section-label {
+        margin-bottom: 20px !important;
+    }
+    #contact .contact-reference-heading {
+        margin-bottom: 26px !important;
+    }
+    #contact .contact-reference-details {
+        padding-top: 24px !important;
+        padding-bottom: 24px !important;
+    }
+}
+
+
+
+/* CONTACT ONLY: reduce the excessive gap below the navbar */
+#contact.contact-section {
+    padding-top: 32px !important;
+    margin-top: 0 !important;
+}
+#contact .section-label {
+    margin-top: 0 !important;
+}
+@media (max-width: 768px) {
+    #contact.contact-section { padding-top: 28px !important; }
+}
+@media (max-width: 480px) {
+    #contact.contact-section { padding-top: 24px !important; }
+}
+
+
+
+/* =========================================================
+   PR FASHION CONTACT SECTION — SPLIT LAYOUT
+   ========================================================= */
+#contact.contact-section {
+    display: block;
+    width: 100%;
+    padding: 48px 7% 52px;
+    background: var(--bg2);
+    scroll-margin-top: 86px;
+}
+#contact .contact-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: clamp(28px, 5vw, 64px);
+    align-items: start;
+}
+#contact .contact-info { max-width: 100%; }
+#contact .contact-tag {
+    color: var(--purple-light);
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+#contact .contact-info h2 {
+    color: var(--text);
+    font-family: "Playfair Display", serif;
+    font-size: clamp(36px, 4.5vw, 54px);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -1px;
+    margin: 0 0 12px;
+}
+#contact .contact-description {
+    max-width: 420px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+#contact .contact-info-list { gap: 12px; }
+#contact .contact-info-item {
+    gap: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+}
+#contact .contact-icon {
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(167,139,250,.35);
+    border-radius: 2px;
+    color: var(--purple-light);
+    font-size: 15px;
+}
+#contact .contact-info-item span {
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-bottom: 3px;
+}
+#contact .contact-info-item a,
+#contact .contact-info-item p {
+    color: var(--text);
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+#contact .contact-form-box {
+    padding: clamp(18px, 2.5vw, 28px);
+    background: rgba(255,255,255,.025);
+    border: 1px solid var(--line);
+}
+#contact .form-top { margin-bottom: 18px; }
+#contact .form-top span {
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    margin-bottom: 6px;
+}
+#contact .form-top h3 {
+    color: var(--text);
+    font-family: "Playfair Display", serif;
+    font-size: clamp(25px, 3vw, 34px);
+    font-weight: 500;
+}
+#contact .contact-form { gap: 16px; }
+#contact .form-row { gap: 16px; }
+#contact .contact-field label {
+    font-size: 9px;
+    letter-spacing: 1.4px;
+    margin-bottom: 5px;
+}
+#contact .contact-field input,
+#contact .contact-field textarea {
+    padding: 8px 0;
+    font-size: 12px;
+    border-bottom-color: rgba(255,255,255,.18);
+}
+#contact .contact-field textarea { min-height: 76px; }
+#contact .contact-submit {
+    align-self: flex-start;
+    gap: 24px;
+    padding: 11px 16px;
+    background: var(--purple);
+    color: var(--white);
+    font-size: 9px;
+    letter-spacing: 1.8px;
+}
+#contact .contact-submit:hover { background: var(--purple-light); color: var(--bg); }
+@media (max-width: 800px) {
+    #contact.contact-section { padding: 42px 6%; }
+    #contact .contact-container { grid-template-columns: 1fr; gap: 28px; max-width: 620px; }
+    #contact .contact-info h2 { font-size: clamp(42px, 8vw, 58px); }
+}
+@media (max-width: 520px) {
+    #contact.contact-section { padding: 34px 6%; }
+    #contact .contact-container { gap: 22px; }
+    #contact .contact-form-box { padding: 18px 15px; }
+    #contact .form-row { grid-template-columns: 1fr; gap: 14px; }
+    #contact .contact-form { gap: 15px; }
+    #contact .contact-submit { width: 100%; justify-content: space-between; }
+}
+
+
+
+/* PR FASHION responsive header + checkout polish */
+#checkoutModal { padding: 14px !important; align-items: center; justify-content: center; }
+#checkoutModal > form {
+  width: min(620px, 100%) !important; max-height: calc(100dvh - 28px) !important;
+  overflow-y: auto !important; box-sizing: border-box; padding: clamp(18px, 4vw, 30px) !important;
+  border-radius: 20px !important; background: #11121d !important;
+  border: 1px solid rgba(139,92,246,.45) !important; box-shadow: 0 24px 80px #0009;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px;
+}
+#checkoutModal > form h2, #checkoutModal > form p { grid-column: 1 / -1; margin: 0 0 6px; }
+#checkoutModal > form h2 { font-size: clamp(24px, 4vw, 32px); letter-spacing: .04em; }
+#checkoutModal > form label { display:block; align-self:end; margin: 5px 0 0; font-size: 13px; color:#e5e7eb; }
+#checkoutModal > form input, #checkoutModal > form textarea, #checkoutModal > form select {
+  box-sizing: border-box; width:100%; min-width:0; display:block; grid-column: 1 / -1;
+  margin:0 0 5px; padding:12px 13px; min-height:44px; border-radius:9px;
+  border:1px solid #39384c; background:#090b16; color:#f9fafb; font: inherit; font-size:15px;
+}
+#checkoutModal > form label:has(+ input), #checkoutModal > form label:has(+ textarea), #checkoutModal > form label:has(+ select) { grid-column: auto; }
+#checkoutModal > form button { margin:0 !important; min-height:44px; width:100%; border-radius:8px; }
+#checkoutModal > form button[type="button"] { border:1px solid #49435e; background:transparent; }
+header .nav-icons { gap: clamp(12px, 2vw, 25px); }
+@media (max-width:768px) {
+  header > nav { width:94%; gap:10px; }
+  header .nav-icons { display:flex !important; align-items:center; gap:13px; margin-left:auto; }
+  header .icon-btn { width:22px; min-width:22px; height:30px; }
+  header .menu-btn { margin-left:4px; flex:0 0 auto; }
+  header .nav-links { z-index:1001; }
+  #checkoutModal { align-items:flex-start !important; padding:10px !important; }
+  #checkoutModal > form { grid-template-columns:1fr !important; gap:6px; max-height:calc(100dvh - 20px) !important; padding:20px 16px !important; }
+  #checkoutModal > form h2, #checkoutModal > form p { grid-column:1; }
+  #checkoutModal > form label { grid-column:1 !important; margin-top:6px; }
+  #checkoutModal > form input, #checkoutModal > form textarea, #checkoutModal > form select { grid-column:1 !important; }
+  #checkoutModal > form button { grid-column:1; }
+}
+@media (max-width:380px) {
+  header .nav-icons { gap:9px; }
+  header .icon-btn { transform:scale(.92); }
+  header .logo-mark { font-size:31px !important; }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     HEADER
+     ========================================================= -->
+
+<header>
+
+<nav>
+
+<a
+    class="logo"
+    href="#home"
+    onclick="showHome(); return false;">
+
+    <div class="logo-mark">
+        PR
+    </div>
+
+    <div class="logo-name">
+        FASHION
+    </div>
+
+</a>
+
+
+<div
+    class="nav-links"
+    id="navLinks">
+
+    <a
+        href="#home"
+        data-target="home">
+        HOME
+    </a>
+
+    <a
+        href="#shop"
+        data-target="shop">
+        SHOP
+    </a>
+
+    <a
+        href="#collections"
+        data-target="collections">
+        COLLECTIONS
+    </a>
+
+    <a
+        href="#about"
+        data-target="about">
+        ABOUT
+    </a>
+
+    <a
+        href="#contact"
+        data-target="contact">
+        CONTACT
+    </a>
+
+</div>
+
+
+<div class="nav-icons">
+
+    <button
+        class="icon-btn"
+        id="searchBtn"
+        aria-label="Search">
+
+        <span class="search"></span>
+
+    </button>
+
+
+    <button
+        class="icon-btn"
+        id="userBtn"
+        aria-label="Account">
+
+        <span class="user"></span>
+
+    </button>
+
+
+    <button
+        class="icon-btn"
+        id="bagBtn"
+        aria-label="Shopping bag">
+
+        <span class="bag"></span>
+
+        <span
+            class="cart-count"
+            id="cartCount">
+            0
+        </span>
+
+    </button>
+
+</div>
+
+
+<button
+    class="menu-btn"
+    id="menuBtn"
+    aria-label="Menu">
+
+    ☰
+
+</button>
+
+
+<!-- SEARCH PANEL -->
+
+<div
+    class="search-panel"
+    id="searchPanel">
+
+    <div class="panel-title">
+        SEARCH PR FASHION
+    </div>
+
+    <form
+        class="search-form"
+        id="searchForm">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search products...">
+
+        <button type="submit">
+            →
+        </button>
+
+    </form>
+
+    <div
+        class="panel-message"
+        id="searchMessage">
+    </div>
+
+</div>
+
+
+<!-- USER PANEL -->
+
+<div
+    class="mini-panel"
+    id="userPanel">
+
+    <div class="panel-title">
+        MY ACCOUNT
+    </div>
+
+    <div class="panel-message">
+
+        Welcome to PR FASHION.
+
+        <br><br>
+
+        Sign in and create your fashion profile.
+
+        <br><br>
+
+        <button class="add-btn" onclick="openCustomerAuth()">SIGN IN / CREATE ACCOUNT</button>
+        <button class="add-btn" style="margin-top:8px" onclick="showWishlist()">MY WISHLIST</button>
+        <button class="add-btn" style="margin-top:8px" onclick="showMyOrders()">MY ORDERS</button>
+        <button class="add-btn" style="margin-top:8px" onclick="customerLogout()">LOG OUT</button>
+
+    </div>
+
+</div>
+
+
+<!-- BAG PANEL -->
+
+<div
+    class="mini-panel"
+    id="bagPanel">
+
+    <div class="panel-title">
+        YOUR BAG
+    </div>
+
+    <div
+        class="bag-items"
+        id="bagItems">
+
+        <div class="empty-bag">
+            Your bag is empty.
+        </div>
+
+    </div>
+
+</div>
+
+</nav>
+
+</header>
+
+
+
+<!-- =========================================================
+     HOME PAGE
+     ========================================================= -->
+
+<main id="homePage">
+
+
+<section
+    class="hero"
+    id="home">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+
+            STYLE SPEAKS FIRST
+
+            <span></span>
+
+        </div>
+
+        <h1>
+            PR FASHION
+        </h1>
+
+        <div class="tagline">
+            WEAR YOUR CONFIDENCE
+        </div>
+
+        <p class="description">
+
+            Trendy styles. Timeless looks.
+            Premium quality for every collection.
+
+        </p>
+
+        <a
+            class="shop-btn"
+            href="#shop">
+
+            SHOP NOW
+
+            <span>
+                &rarr;
+            </span>
+
+        </a>
+
+    </div>
+
+
+    <div class="hero-image">
+
+        <img
+            src="hero-image.png"
+            alt="PR Fashion"
+            onerror="this.style.display='none';">
+
+    </div>
+
+
+    <div class="side-text">
+        BETTER STYLE BIGGER DREAMS
+    </div>
+
+
+    <div class="scroll-down">
+
+        <div class="mouse"></div>
+
+        SCROLL DOWN
+
+    </div>
+
+
+    <div class="slider">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     SHOP
+     ========================================================= -->
+
+<section
+    class="section"
+    id="shop">
+
+    <div class="section-label">
+        01 - SHOP
+    </div>
+
+    <h2>
+        Find Your Style
+    </h2>
+
+
+    <div class="cards">
+
+
+        <button
+            class="card shop-card"
+            type="button"
+            onclick="showPage('mens')">
+
+            <h3>
+                Men's Wear
+            </h3>
+
+        </button>
+
+
+        <button
+            class="card shop-card"
+            type="button"
+            onclick="showPage('womens')">
+
+            <h3>
+                Women's Wear
+            </h3>
+
+        </button>
+
+
+        <button
+            class="card shop-card"
+            type="button"
+            onclick="showPage('new')">
+
+            <h3>
+                New Arrivals
+            </h3>
+
+        </button>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     COLLECTIONS
+     ========================================================= -->
+
+<section
+    class="section"
+    id="collections">
+
+    <div class="section-label">
+        02 - COLLECTIONS
+    </div>
+
+    <h2>
+        Latest Collections
+    </h2>
+
+
+    <div class="collection-grid">
+
+        <button
+            class="collection-item"
+            type="button"
+            onclick="showPage('everyday')"
+            data-collection="Everyday Essentials">
+
+            <img
+                src="file:///C:/Users/USER/Desktop/PR%20FASHION/Everyday-Essentials-image.png"
+                alt="Everyday Essentials"
+                class="collection-card-image"
+                onerror="this.style.display='none';">
+
+            <span class="collection-card-overlay"></span>
+
+            <h3>
+                Everyday Essentials
+            </h3>
+
+        </button>
+
+
+        <button
+            class="collection-item"
+            type="button"
+            onclick="showPage('premium')"
+            data-collection="Premium Looks">
+
+            <img
+                src="file:///C:/Users/USER/Desktop/PR%20FASHION/Premium-Looks-image.png"
+                alt="Premium Looks"
+                class="collection-card-image"
+                onerror="this.style.display='none';">
+
+            <span class="collection-card-overlay"></span>
+
+            <h3>
+                Premium Looks
+            </h3>
+
+        </button>
+
+
+        <button
+            class="collection-item"
+            type="button"
+            onclick="showPage('street')"
+            data-collection="Street Style">
+
+            <img
+                src="file:///C:/Users/USER/Desktop/PR%20FASHION/Street-Style-image.png"
+                alt="Street Style"
+                class="collection-card-image"
+                onerror="this.style.display='none';">
+
+            <span class="collection-card-overlay"></span>
+
+            <h3>
+                Street Style
+            </h3>
+
+        </button>
+
+
+        <button
+            class="collection-item"
+            type="button"
+            onclick="showPage('weekend')"
+            data-collection="Weekend Edit">
+
+            <img
+                src="file:///C:/Users/USER/Desktop/PR%20FASHION/Weekend-Edit-image.png"
+                alt="Weekend Edit"
+                class="collection-card-image"
+                onerror="this.style.display='none';">
+
+            <span class="collection-card-overlay"></span>
+
+            <h3>
+                Weekend Edit
+            </h3>
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     ABOUT
+     ========================================================= -->
+
+<section
+    class="section about-section"
+    id="about">
+
+    <div class="section-label">
+        03 - ABOUT
+    </div>
+
+    <h2>
+        About PR Fashion
+    </h2>
+
+    <div class="about-content">
+
+        <p>
+
+            PR FASHION is a modern fashion concept focused
+            on stylish, comfortable and confident looks.
+            Our collections are designed for everyday wear,
+            special occasions and modern lifestyles.
+
+        </p>
+
+        <br>
+
+        <p>
+
+            From clean essentials to statement pieces,
+            PR FASHION brings different styles together
+            in one simple fashion experience.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+
+
+<!-- =========================================================
+     CONTACT
+     ========================================================= -->
+<section class="section contact-section" id="contact" aria-labelledby="contactHeading">
+    <div class="section-label">04 - CONTACT</div>
+    <div class="contact-container">
+        <div class="contact-info">
+            <span class="contact-tag">GET IN TOUCH</span>
+            <h2 id="contactHeading">Let’s Talk<br>Style.</h2>
+            <p class="contact-description">
+                Have a question about a collection, an order, or PR FASHION?
+                Send us a message and we’ll be happy to hear from you.
+            </p>
+            <div class="contact-info-list">
+                <div class="contact-info-item">
+                    <div class="contact-icon" aria-hidden="true">✉</div>
+                    <div><span>EMAIL</span><a href="mailto:prfashion@gmail.com">prfashion@gmail.com</a></div>
+                </div>
+                <div class="contact-info-item">
+                    <div class="contact-icon" aria-hidden="true">☎</div>
+                    <div><span>PHONE</span><a href="tel:+918667272722">8667272722</a></div>
+                </div>
+                <div class="contact-info-item">
+                    <div class="contact-icon" aria-hidden="true">⌖</div>
+                    <div><span>ADDRESS</span><p>Erode, Tamil Nadu</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-form-box">
+            <div class="form-top">
+                <span>CONTACT FORM</span>
+                <h3>Send us a message</h3>
+            </div>
+            <form class="contact-form" onsubmit="sendMessage(event)">
+                <div class="form-row">
+                    <div class="contact-field">
+                        <label for="contactName">Your Name</label>
+                        <input id="contactName" name="name" type="text" placeholder="Enter your name" autocomplete="name" required>
+                    </div>
+                    <div class="contact-field">
+                        <label for="contactEmail">Email Address</label>
+                        <input id="contactEmail" name="email" type="email" placeholder="Enter your email" autocomplete="email" required>
+                    </div>
+                </div>
+                <div class="contact-field">
+                    <label for="contactSubject">Subject</label>
+                    <input id="contactSubject" name="subject" type="text" placeholder="What is this about?" required>
+                </div>
+                <div class="contact-field">
+                    <label for="contactMessage">Your Message</label>
+                    <textarea id="contactMessage" name="message" placeholder="Write your message here..." required></textarea>
+                </div>
+                <button class="contact-submit" type="submit">SEND MESSAGE <span aria-hidden="true">→</span></button>
+            </form>
+        </div>
+    </div>
+</section>
+
+</main>
+
+
+
+<!-- =========================================================
+     CATEGORY PAGE
+     ========================================================= -->
+
+<main
+    id="categoryPage"
+    class="category-page">
+
+
+    <div class="category-top">
+
+
+        <button
+            class="back-btn"
+            onclick="showHome()">
+
+            ← BACK TO HOME
+
+        </button>
+
+
+        <div class="category-heading">
+
+            <div
+                class="small-title"
+                id="categorySmallTitle">
+
+                PR FASHION
+
+            </div>
+
+
+            <h1 id="categoryTitle">
+                MEN'S WEAR
+            </h1>
+
+
+            <p id="categorySubtitle">
+
+                Sharp fits. Clean lines.
+                Everyday confidence.
+
+            </p>
+
+        </div>
+
+
+        <div style="width:120px;"></div>
+
+
+    </div>
+
+
+    <div
+        class="category-tabs"
+        id="categoryTabs">
+    </div>
+
+
+    <div
+        class="product-grid"
+        id="productGrid">
+    </div>
+
+
+    <div class="category-bottom">
+
+        PR FASHION &nbsp; • &nbsp;
+        WEAR YOUR CONFIDENCE
+
+    </div>
+
+
+</main>
+
+
+
+<!-- =========================================================
+     FOOTER
+     ========================================================= -->
+
+<footer>
+
+    <div>
+        © 2026 PR FASHION
+    </div>
+
+    <div>
+        STYLE SPEAKS FIRST
+    </div>
+
+</footer>
+
+
+
+<script>
+
+/* =========================================================
+   PR FASHION JAVASCRIPT
+   ========================================================= */
+
+
+/* =========================================================
+   ELEMENTS
+   ========================================================= */
+
+const menuBtn =
+    document.getElementById("menuBtn");
+
+const navLinks =
+    document.getElementById("navLinks");
+
+const links =
+    document.querySelectorAll(".nav-links a");
+
+
+const searchBtn =
+    document.getElementById("searchBtn");
+
+const userBtn =
+    document.getElementById("userBtn");
+
+const bagBtn =
+    document.getElementById("bagBtn");
+
+
+const searchPanel =
+    document.getElementById("searchPanel");
+
+const userPanel =
+    document.getElementById("userPanel");
+
+const bagPanel =
+    document.getElementById("bagPanel");
+
+
+const searchForm =
+    document.getElementById("searchForm");
+
+const searchInput =
+    document.getElementById("searchInput");
+
+const searchMessage =
+    document.getElementById("searchMessage");
+
+
+const cartCount =
+    document.getElementById("cartCount");
+
+const bagItems =
+    document.getElementById("bagItems");
+
+
+const homePage =
+    document.getElementById("homePage");
+
+const categoryPage =
+    document.getElementById("categoryPage");
+
+
+const categoryTitle =
+    document.getElementById("categoryTitle");
+
+const categorySmallTitle =
+    document.getElementById("categorySmallTitle");
+
+const categorySubtitle =
+    document.getElementById("categorySubtitle");
+
+const categoryTabs =
+    document.getElementById("categoryTabs");
+
+const productGrid =
+    document.getElementById("productGrid");
+
+
+/* =========================================================
+   CART
+   ========================================================= */
+
+let cartItems = 0;
+
+let cartProducts = [];
+
+
+/* =========================================================
+   CATEGORY DATA
+   ========================================================= */
+
+const categoryData = {
+
+
+/* =========================================================
+   MEN'S WEAR
+   ========================================================= */
+
+mens: {
+
+    title: "MEN'S WEAR",
+
+    subtitle:
+        "Sharp fits. Clean lines. Everyday confidence.",
+
+    categories: [
+        "All",
+        "Shirts",
+        "T-Shirts",
+        "Pants",
+        "Jeans",
+        "Jackets",
+        "Hoodies"
+    ],
+
+    products: [
+
+        {
+            name: "Classic White Oxford Shirt",
+            category: "Shirts",
+            price: "₹1,499",
+            image: "Classic-White-Oxford-Shirt-image.png"
+        },
+
+        {
+            name: "Black Formal Shirt",
+            category: "Shirts",
+            price: "₹1,599",
+            image: "Black-Formal-Shirt-image.png"
+        },
+
+        {
+            name: "Sky Blue Casual Shirt",
+            category: "Shirts",
+            price: "₹1,399",
+            image: "Sky-Blue-Casual-Shirt-image.png"
+        },
+
+        {
+            name: "Beige Linen Shirt",
+            category: "Shirts",
+            price: "₹1,799",
+            image: "Beige-Linen-Shirt-image.png"
+        },
+
+        {
+            name: "Navy Blue Checked Shirt",
+            category: "Shirts",
+            price: "₹1,699",
+            image: "Navy-Blue-Checked-Shirt-image.png"
+        },
+
+        {
+            name: "Black Oversized T-Shirt",
+            category: "T-Shirts",
+            price: "₹899",
+            image: "Black-Oversized-T-Shirt-image.png"
+        },
+
+        {
+            name: "White Basic T-Shirt",
+            category: "T-Shirts",
+            price: "₹799",
+            image: "White-Basic-T-Shirt-image.png"
+        },
+
+        {
+            name: "Charcoal Graphic T-Shirt",
+            category: "T-Shirts",
+            price: "₹999",
+            image: "Charcoal-Graphic-T-Shirt-image.png"
+        },
+
+        {
+            name: "Olive Green Polo T-Shirt",
+            category: "T-Shirts",
+            price: "₹1,099",
+            image: "Olive-Green-Polo-T-Shirt-image.png"
+        },
+
+        {
+            name: "Navy Blue Polo T-Shirt",
+            category: "T-Shirts",
+            price: "₹1,099",
+            image: "Navy-Blue-Polo-T-Shirt-image.png"
+        },
+
+        {
+            name: "Black Slim-Fit Trousers",
+            category: "Pants",
+            price: "₹1,999",
+            image: "Black-Slim-Fit-Trousers-image.png"
+        },
+
+        {
+            name: "Beige Formal Trousers",
+            category: "Pants",
+            price: "₹1,899",
+            image: "Beige-Formal-Trousers-image.png"
+        },
+
+        {
+            name: "Dark Blue Straight-Fit Jeans",
+            category: "Jeans",
+            price: "₹1,899",
+            image: "Dark-Blue-Straight-Fit-Jeans-image.png"
+        },
+
+        {
+            name: "Light Blue Relaxed Jeans",
+            category: "Jeans",
+            price: "₹1,799",
+            image: "Light-Blue-Relaxed-Jeans-image.png"
+        },
+
+        {
+            name: "Olive Green Cargo Pants",
+            category: "Pants",
+            price: "₹1,899",
+            image: "Olive-Green-Cargo-Pants-image.png"
+        },
+
+        {
+            name: "Black Jogger Pants",
+            category: "Pants",
+            price: "₹1,599",
+            image: "Black-Jogger-Pants-image.png"
+        },
+
+        {
+            name: "Dark Blue Denim Jacket",
+            category: "Jackets",
+            price: "₹2,499",
+            image: "Dark-Blue-Denim-Jacket-image.png"
+        },
+
+        {
+            name: "Black Bomber Jacket",
+            category: "Jackets",
+            price: "₹2,699",
+            image: "Black-Bomber-Jacket-image.png"
+        },
+
+        {
+            name: "Beige Casual Hoodie",
+            category: "Hoodies",
+            price: "₹1,699",
+            image: "Beige-Casual-Hoodie-image.png"
+        },
+
+        {
+            name: "Black Oversized Hoodie",
+            category: "Hoodies",
+            price: "₹1,799",
+            image: "Black-Oversized-Hoodie-image.png"
+        }
+
+    ]
+
+},
+
+
+/* =========================================================
+   WOMEN'S WEAR
+   ========================================================= */
+
+womens: {
+
+    title: "WOMEN'S WEAR",
+
+    subtitle:
+        "Elegant silhouettes. Modern details. Your style.",
+
+    categories: [
+        "All",
+        "Dresses",
+        "Tops",
+        "Shirts",
+        "Kurtis",
+        "Sarees",
+        "Jeans",
+        "Trousers"
+    ],
+
+    products: [
+
+        {
+            name: "Burgundy Evening Dress",
+            category: "Dresses",
+            price: "₹2,299",
+            image: "Burgundy-Evening-Dress-image.png"
+        },
+
+        {
+            name: "Black Midi Dress",
+            category: "Dresses",
+            price: "₹1,999",
+            image: "Black-Midi-Dress-image.png"
+        },
+
+        {
+            name: "Lavender Casual Dress",
+            category: "Dresses",
+            price: "₹1,799",
+            image: "Lavender-Casual-Dress-image.png"
+        },
+
+        {
+            name: "Emerald Green Maxi Dress",
+            category: "Dresses",
+            price: "₹2,499",
+            image: "Emerald-Green-Maxi-Dress-image.png"
+        },
+
+        {
+            name: "Ivory Cream Casual Top",
+            category: "Tops",
+            price: "₹999",
+            image: "Ivory-Cream-Casual-Top-image.png"
+        },
+
+        {
+            name: "Black Fitted Crop Top",
+            category: "Tops",
+            price: "₹899",
+            image: "Black-Fitted-Crop-Top-image.png"
+        },
+
+        {
+            name: "White Ribbed Top",
+            category: "Tops",
+            price: "₹949",
+            image: "White-Ribbed-Top-image.png"
+        },
+
+        {
+            name: "Soft Pink Causal Women Shirt",
+            category: "Shirts",
+            price: "₹1,299",
+            image: "Soft-Pink-Women-Causal-Shirt-image.png"
+        },
+
+        {
+            name: "Navy Blue Casual Women Shirt",
+            category: "Shirts",
+            price: "₹1,399",
+            image: "Navy-Blue-Women-Causal-Shirt-image.png"
+        },
+
+        {
+            name: "Beige Oversized Shirt",
+            category: "Shirts",
+            price: "₹1,499",
+            image: "Beige-Oversized-Shirt-image.png"
+        },
+
+        {
+            name: "Deep Purple Cotton Kurti",
+            category: "Kurtis",
+            price: "₹1,499",
+            image: "Deep-Purple-Cotton-Kurti-image.png"
+        },
+
+        {
+            name: "Navy Blue Designer Kurti",
+            category: "Kurtis",
+            price: "₹1,699",
+            image: "Navy-Blue-Designer-Kurti-image.png"
+        },
+
+        {
+            name: "White Embroidered Kurti",
+            category: "Kurtis",
+            price: "₹1,799",
+            image: "White-Embroidered-Kurti-image.png"
+        },
+
+        {
+            name: "Pink Anarkali Kurti",
+            category: "Kurtis",
+            price: "₹1,999",
+            image: "Pink-Anarkali-Kurti-image.png"
+        },
+
+        {
+            name: "Royal Purple Festive Saree",
+            category: "Sarees",
+            price: "₹2,499",
+            image: "Royal-Purple-Festive-Saree-image.png"
+        },
+
+        {
+            name: "Emerald Green Silk Saree",
+            category: "Sarees",
+            price: "₹2,799",
+            image: "Emerald-Green-Silk-Saree-image.png"
+        },
+
+        {
+            name: "Black Straight-Fit Jeans",
+            category: "Jeans",
+            price: "₹1,799",
+            image: "Black-Straight-Fit-Jeans-image.png"
+        },
+
+        {
+            name: "High-Waisted Blue Straight-Leg Jeans",
+            category: "Jeans",
+            price: "₹1,899",
+            image: "High-Waisted-Blue-Straight-Leg-Jeans-image.png"
+        },
+
+        {
+            name: "Beige Wide-Leg Trousers",
+            category: "Trousers",
+            price: "₹1,899",
+            image: "Beige-Wide-Leg-Trousers-image.png"
+        },
+
+        {
+            name: "Black Palazzo Pants",
+            category: "Trousers",
+            price: "₹1,699",
+            image: "Black-Palazzo-Pants-image.png"
+        }
+
+    ]
+
+},
+
+
+/* =========================================================
+   NEW ARRIVALS
+   ========================================================= */
+
+new: {
+
+    title: "NEW ARRIVALS",
+
+    subtitle:
+        "Fresh drops. New energy. The latest PR Fashion styles.",
+
+    categories: [
+        "All",
+        "Caps",
+        "Sunglasses",
+        "Wallets",
+        "Belts",
+        "Crossbody Bags",
+        "Backpacks",
+        "Men's Watches",
+        "Women's Watches"
+    ],
+
+    products: [
+
+        /* CAPS */
+
+        {
+            name: "Black Cap",
+            category: "Caps",
+            price: "₹599",
+            image: "BLACK-CAP-image.png"
+        },
+
+        {
+            name: "Charcoal Gray Cap",
+            category: "Caps",
+            price: "₹599",
+            image: "CHARCOAL-GRAY-CAP-image.png"
+        },
+
+        {
+            name: "Navy Blue Cap",
+            category: "Caps",
+            price: "₹599",
+            image: "NAVY-BLUE-CAP-image.png"
+        },
+
+        {
+            name: "Forest Green Cap",
+            category: "Caps",
+            price: "₹599",
+            image: "FOREST-GREEN-CAP-image.png"
+        },
+
+        {
+            name: "Khaki Cap",
+            category: "Caps",
+            price: "₹599",
+            image: "KHAKI-CAP-image.png"
+        },
+
+        {
+            name: "Burgundy Cap",
+            category: "Caps",
+            price: "₹599",
+            image: "BURGUNDY-CAP-image.png"
+        },
+
+        {
+            name: "Olive Cap",
+            category: "Caps",
+            price: "₹599",
+            image: "OLIVE-CAP-image.png"
+        },
+
+        {
+            name: "Off-White Cap",
+            category: "Caps",
+            price: "₹599",
+            image: "OFF-WHITE-CAP-image.png"
+        },
+
+
+        /* SUNGLASSES */
+
+        {
+            name: "Black Sunglasses",
+            category: "Sunglasses",
+            price: "₹899",
+            image: "BLACK-SUNGLASSES-image.png"
+        },
+
+        {
+            name: "Tortoise Brown Sunglasses",
+            category: "Sunglasses",
+            price: "₹899",
+            image: "TORTOISE-BROWN-SUNGLASSES-image.png"
+        },
+
+        {
+            name: "Dark Brown Sunglasses",
+            category: "Sunglasses",
+            price: "₹899",
+            image: "DARK-BROWN-SUNGLASSES-image.png"
+        },
+
+        {
+            name: "Navy Blue Sunglasses",
+            category: "Sunglasses",
+            price: "₹899",
+            image: "NAVY-BLUE-SUNGLASSES-image.png"
+        },
+
+        {
+            name: "Burgundy Sunglasses",
+            category: "Sunglasses",
+            price: "₹899",
+            image: "BURGUNDY-SUNGLASSES-image.png"
+        },
+
+        {
+            name: "Olive Green Sunglasses",
+            category: "Sunglasses",
+            price: "₹899",
+            image: "OLIVE-GREEN-SUNGLASSES-image.png"
+        },
+
+        {
+            name: "Silver Sunglasses",
+            category: "Sunglasses",
+            price: "₹999",
+            image: "SILVER-SUNGLASSES-image.png"
+        },
+
+        {
+            name: "Gold Sunglasses",
+            category: "Sunglasses",
+            price: "₹999",
+            image: "GOLD-SUNGLASSES-image.png"
+        },
+
+
+        /* WALLETS */
+
+        {
+            name: "Black Wallet",
+            category: "Wallets",
+            price: "₹799",
+            image: "BLACK-WALLET-image.png"
+        },
+
+        {
+            name: "Dark Brown Wallet",
+            category: "Wallets",
+            price: "₹799",
+            image: "DARK-BROWN-WALLET-image.png"
+        },
+
+        {
+            name: "Tan Wallet",
+            category: "Wallets",
+            price: "₹799",
+            image: "TAN-WALLET-image.png"
+        },
+
+        {
+            name: "Navy Blue Wallet",
+            category: "Wallets",
+            price: "₹799",
+            image: "NAVY-BLUE-WALLET-image.png"
+        },
+
+        {
+            name: "Burgundy Wallet",
+            category: "Wallets",
+            price: "₹799",
+            image: "BURGUNDY-WALLET-image.png"
+        },
+
+        {
+            name: "Olive Wallet",
+            category: "Wallets",
+            price: "₹799",
+            image: "OLIVE-WALLET-image.png"
+        },
+
+        {
+            name: "Charcoal Gray Wallet",
+            category: "Wallets",
+            price: "₹799",
+            image: "CHARCOAL-WALLET-image.png"
+        },
+
+        {
+            name: "Off-White Wallet",
+            category: "Wallets",
+            price: "₹799",
+            image: "OFF-WHITE-WALLET-image.png"
+        },
+
+
+        /* BELTS */
+
+        {
+            name: "Black Belt",
+            category: "Belts",
+            price: "₹899",
+            image: "BLACK-BELT-image.png"
+        },
+
+        {
+            name: "Dark Brown Belt",
+            category: "Belts",
+            price: "₹899",
+            image: "DARK-BROWN-BELT-image.png"
+        },
+
+        {
+            name: "Tan Belt",
+            category: "Belts",
+            price: "₹899",
+            image: "TAN-BELT-image.png"
+        },
+
+        {
+            name: "Navy Blue Belt",
+            category: "Belts",
+            price: "₹899",
+            image: "NAVY-BLUE-BELT-image.png"
+        },
+
+        {
+            name: "Burgundy Belt",
+            category: "Belts",
+            price: "₹899",
+            image: "BURGUNDY-BELT-image.png"
+        },
+
+        {
+            name: "Olive Belt",
+            category: "Belts",
+            price: "₹899",
+            image: "OLIVE-BELT-image.png"
+        },
+
+        {
+            name: "Charcoal Gray Belt",
+            category: "Belts",
+            price: "₹899",
+            image: "CHARCOAL-BELT-image.png"
+        },
+
+        {
+            name: "Off-White Belt",
+            category: "Belts",
+            price: "₹899",
+            image: "OFF-WHITEBELT-image.png"
+        },
+
+
+        /* CROSSBODY BAGS */
+
+        {
+            name: "Black Crossbody Bag",
+            category: "Crossbody Bags",
+            price: "₹1,299",
+            image: "BLACK-CROSSBODY-BAG-image.png"
+        },
+
+        {
+            name: "Dark Brown Crossbody Bag",
+            category: "Crossbody Bags",
+            price: "₹1,299",
+            image: "DARK-BROWN-CROSSBODY-BAG-image.png"
+        },
+
+        {
+            name: "Tan Crossbody Bag",
+            category: "Crossbody Bags",
+            price: "₹1,299",
+            image: "TAN-CROSSBODY-BAG-image.png"
+        },
+
+        {
+            name: "Navy Blue Crossbody Bag",
+            category: "Crossbody Bags",
+            price: "₹1,299",
+            image: "NAVY-BLUE-CROSSBODY-BAG-image.png"
+        },
+
+        {
+            name: "Burgundy Crossbody Bag",
+            category: "Crossbody Bags",
+            price: "₹1,299",
+            image: "BURGUNDY-CROSSBODY-BAG-image.png"
+        },
+
+        {
+            name: "Off-White Crossbody Bag",
+            category: "Crossbody Bags",
+            price: "₹1,299",
+            image: "OFF-WHITE-CROSSBODY-BAG-image.png"
+        },
+
+
+        /* BACKPACKS */
+
+        {
+            name: "Classic Black Backpack",
+            category: "Backpacks",
+            price: "₹1,699",
+            image: "CLASSIC-BLACK-BACKBAG-image.png"
+        },
+
+        {
+            name: "Charcoal Gray Backpack",
+            category: "Backpacks",
+            price: "₹1,699",
+            image: "CHARCOAL-GRAY-BACKBAG-image.png"
+        },
+
+        {
+            name: "Navy Blue Backpack",
+            category: "Backpacks",
+            price: "₹1,699",
+            image: "NAVY-BLUE-BACKBAG-image.png"
+        },
+
+        {
+            name: "Forest Green Backpack",
+            category: "Backpacks",
+            price: "₹1,699",
+            image: "FOREST-GREEN-BACKBAG-image.png"
+        },
+
+        {
+            name: "Beige Backpack",
+            category: "Backpacks",
+            price: "₹1,699",
+            image: "BEIGE-BACKBAG-image.png"
+        },
+
+        {
+            name: "Burgundy Backpack",
+            category: "Backpacks",
+            price: "₹1,699",
+            image: "BURGUNDY-BACKBAG-image.png"
+        },
+
+        {
+            name: "Olive Green Backpack",
+            category: "Backpacks",
+            price: "₹1,699",
+            image: "OLIVE-GREEN-BACKBAG-image.png"
+        },
+
+        {
+            name: "Off-White Backpack",
+            category: "Backpacks",
+            price: "₹1,699",
+            image: "OFF-WHITE-BACKBAG-image.png"
+        },
+
+
+        /* MEN'S WATCHES */
+
+        {
+            name: "Black Men's Watch",
+            category: "Men's Watches",
+            price: "₹2,499",
+            image: "MEN'S-BLACK-WATCH-image.png"
+        },
+
+        {
+            name: "Silver Men's Watch",
+            category: "Men's Watches",
+            price: "₹2,599",
+            image: "MEN'S-SILVER-WATCH-image.png"
+        },
+
+        {
+            name: "Navy Men's Watch",
+            category: "Men's Watches",
+            price: "₹2,599",
+            image: "MEN'S-NAVY-WATCH-image.png"
+        },
+
+        {
+            name: "Brown Men's Watch",
+            category: "Men's Watches",
+            price: "₹2,599",
+            image: "MEN'S-BROWN-WATCH-image.png"
+        },
+
+
+        /* WOMEN'S WATCHES */
+
+        {
+            name: "Black Women's Watch",
+            category: "Women's Watches",
+            price: "₹2,499",
+            image: "Women's-Black-Watch-image.png"
+        },
+
+        {
+            name: "Silver Women's Watch",
+            category: "Women's Watches",
+            price: "₹2,599",
+            image: "Women's-Silver-Watch-image.png"
+        },
+
+        {
+            name: "Gold Women's Watch",
+            category: "Women's Watches",
+            price: "₹2,699",
+            image: "Women's-Gold-Watch-image.png"
+        },
+
+        {
+            name: "Rose-Gold Women's Watch",
+            category: "Women's Watches",
+            price: "₹2,699",
+            image: "Women's-Rose-Gold-Watch-image.png"
+        }
+
+    ]
+
+},
+
+
+/* =========================================================
+   LATEST COLLECTIONS — 44 NEW PRODUCTS
+   ========================================================= */
+
+everyday: {
+
+    title: "EVERYDAY ESSENTIALS",
+
+    subtitle: "Fresh everyday essentials for effortless PR Fashion style.",
+
+    filterMode: "latest",
+
+    categories: ["All", "Men's", "Women's"],
+
+    products: [
+
+        {
+                    name: "Sandstone Oxford Overshirt",
+                    category: "Shirts",
+                    collection: "Everyday Essentials",
+                    gender: "Men's",
+                    price: "₹1,699",
+                    image: "Sandstone-Oxford-Overshirt-image.png"
+                },
+
+        {
+                    name: "Cloud Grey Essential Polo",
+                    category: "T-Shirts",
+                    collection: "Everyday Essentials",
+                    gender: "Men's",
+                    price: "₹1,199",
+                    image: "Cloud-Grey-Essential-Polo-image.png"
+                },
+
+        {
+                    name: "Stone Beige Relaxed Chinos",
+                    category: "Pants",
+                    collection: "Everyday Essentials",
+                    gender: "Men's",
+                    price: "₹1,899",
+                    image: "Stone-Beige-Relaxed-Chinos-image.png"
+                },
+
+        {
+                    name: "Slate Blue Everyday Jacket",
+                    category: "Jackets",
+                    collection: "Everyday Essentials",
+                    gender: "Men's",
+                    price: "₹2,299",
+                    image: "Slate-Blue-Everyday-Jacket-image.png"
+                },
+
+        {
+                    name: "Soft Beige Wrap Dress",
+                    category: "Dresses",
+                    collection: "Everyday Essentials",
+                    gender: "Women's",
+                    price: "₹1,899",
+                    image: "Soft-Beige-Wrap-Dress-image.png"
+                },
+
+        {
+                    name: "Mist Blue Pleated Skirt",
+                    category: "Skirts",
+                    collection: "Everyday Essentials",
+                    gender: "Women's",
+                    price: "₹1,499",
+                    image: "Mist-Blue-Pleated-Skirt-image.png"
+                },
+
+        {
+                    name: "Cream Knit Cardigan",
+                    category: "Cardigans",
+                    collection: "Everyday Essentials",
+                    gender: "Women's",
+                    price: "₹1,699",
+                    image: "Cream-Knit-Cardigan-image.png"
+                },
+
+        {
+                    name: "Rose Taupe Straight Pants",
+                    category: "Trousers",
+                    collection: "Everyday Essentials",
+                    gender: "Women's",
+                    price: "₹1,799",
+                    image: "Rose-Taupe-Straight-Pants-image.png"
+                }
+
+    ]
+
+},
+
+premium: {
+
+    title: "PREMIUM LOOKS",
+
+    subtitle: "Refined silhouettes and elevated pieces for premium occasions.",
+
+    filterMode: "latest",
+
+    categories: ["All", "Men's", "Women's"],
+
+    products: [
+
+        {
+                    name: "Midnight Satin Blazer",
+                    category: "Blazers",
+                    collection: "Premium Looks",
+                    gender: "Men's",
+                    price: "₹3,499",
+                    image: "Midnight-Satin-Blazer-image.png"
+                },
+
+        {
+                    name: "Ivory Textured Dress Shirt",
+                    category: "Shirts",
+                    collection: "Premium Looks",
+                    gender: "Men's",
+                    price: "₹1,999",
+                    image: "Ivory-Textured-Shirt-image.png"
+                },
+
+        {
+                    name: "Charcoal Tailored Waistcoat",
+                    category: "Waistcoats",
+                    collection: "Premium Looks",
+                    gender: "Men's",
+                    price: "₹2,799",
+                    image: "Charcoal-Tailored-Waistcoat-image.png"
+                },
+
+        {
+                    name: "Deep Wine Pleated Trousers",
+                    category: "Pants",
+                    collection: "Premium Looks",
+                    gender: "Men's",
+                    price: "₹2,299",
+                    image: "Deep-Wine-Pleated-Trousers-image.png"
+                },
+
+        {
+                    name: "Champagne Satin Gown",
+                    category: "Gowns",
+                    collection: "Premium Looks",
+                    gender: "Women's",
+                    price: "₹3,999",
+                    image: "Champagne-Satin-Gown-image.png"
+                },
+
+        {
+                    name: "Midnight Jumpsuit",
+                    category: "Jumpsuits",
+                    collection: "Premium Looks",
+                    gender: "Women's",
+                    price: "₹2,799",
+                    image: "Midnight-Jumpsuit-image.png"
+                },
+
+        {
+                    name: "Pearl Embellished Dress",
+                    category: "Dresses",
+                    collection: "Premium Looks",
+                    gender: "Women's",
+                    price: "₹3,499",
+                    image: "Pearl-Embellished-Dress-image.png"
+                },
+
+        {
+                    name: "Mocha Draped Evening Skirt",
+                    category: "Skirts",
+                    collection: "Premium Looks",
+                    gender: "Women's",
+                    price: "₹2,499",
+                    image: "Mocha-Draped-Evening-Skirt-image.png"
+                }
+
+    ]
+
+},
+
+street: {
+
+    title: "STREET STYLE",
+
+    subtitle: "Modern streetwear essentials with bold urban energy.",
+
+    filterMode: "latest",
+
+    categories: ["All", "Men's", "Women's"],
+
+    products: [
+
+        {
+                    name: "Graphite Utility Overshirt",
+                    category: "Overshirts",
+                    collection: "Street Style",
+                    gender: "Men's",
+                    price: "₹1,899",
+                    image: "Graphite-Utility-Overshirt-image.png"
+                },
+
+        {
+                    name: "Concrete Grey Boxy Tee",
+                    category: "T-Shirts",
+                    collection: "Street Style",
+                    gender: "Men's",
+                    price: "₹999",
+                    image: "Concrete-Grey-Boxy-Tee-image.png"
+                },
+
+        {
+                    name: "Sand Utility Track Pants",
+                    category: "Track Pants",
+                    collection: "Street Style",
+                    gender: "Men's",
+                    price: "₹1,799",
+                    image: "Sand-Utility-Track-Pants-image.png"
+                },
+
+        {
+                    name: "Asphalt Zip-Up Street Jacket",
+                    category: "Jackets",
+                    collection: "Street Style",
+                    gender: "Men's",
+                    price: "₹2,499",
+                    image: "Asphalt-Zip-Up-Street-Jacket-image.png"
+                },
+
+        {
+                    name: "Urban Black Cargo Skirt",
+                    category: "Skirts",
+                    collection: "Street Style",
+                    gender: "Women's",
+                    price: "₹1,699",
+                    image: "Urban-Black-Cargo-Skirt-image.png"
+                },
+
+        {
+                    name: "Ash Grey Cropped Sweatshirt",
+                    category: "Sweatshirts",
+                    collection: "Street Style",
+                    gender: "Women's",
+                    price: "₹1,399",
+                    image: "Ash-Grey-Cropped-Sweatshirt-image.png"
+                },
+
+        {
+                    name: "Electric Blue Oversized Jersey",
+                    category: "Jerseys",
+                    collection: "Street Style",
+                    gender: "Women's",
+                    price: "₹1,499",
+                    image: "Electric-Blue-Oversized-Jersey-image.png"
+                },
+
+        {
+                    name: "Sky Blue Denim Jacket",
+                    category: "Jackets",
+                    collection: "Street Style",
+                    gender: "Women's",
+                    price: "₹2,299",
+                    image: "Sky-Blue-Demin-Jacket-image.png"
+                }
+
+    ]
+
+},
+
+weekend: {
+
+    title: "WEEKEND EDIT",
+
+    subtitle: "Korean-inspired weekend fashion for relaxed, polished looks.",
+
+    filterMode: "latest",
+
+    categories: ["All", "Men's", "Women's"],
+
+    products: [
+
+        {
+                    name: "Seoul Cream Oversized Shirt",
+                    category: "Shirts",
+                    collection: "Weekend Edit",
+                    gender: "Men's",
+                    price: "₹1,699",
+                    image: "Seoul-Cream-Oversized-Shirt-image.png"
+                },
+
+        {
+                    name: "Han River Soft Knit Sweater",
+                    category: "Sweaters",
+                    collection: "Weekend Edit",
+                    gender: "Men's",
+                    price: "₹1,999",
+                    image: "Han-River-Soft-Knit-Sweater-image.png"
+                },
+
+        {
+                    name: "Busan Relaxed Linen Shirt",
+                    category: "Shirts",
+                    collection: "Weekend Edit",
+                    gender: "Men's",
+                    price: "₹1,799",
+                    image: "Busan-Relaxed-Linen-Shirt-image.png"
+                },
+
+        {
+                    name: "Hongdae Boxy Utility Jacket",
+                    category: "Jackets",
+                    collection: "Weekend Edit",
+                    gender: "Men's",
+                    price: "₹2,399",
+                    image: "Hongdae-Boxy-Utility-Jacket-image.png"
+                },
+
+        {
+                    name: "Gangnam Minimal Blouson",
+                    category: "Jackets",
+                    collection: "Weekend Edit",
+                    gender: "Men's",
+                    price: "₹2,499",
+                    image: "Gangnam-Minimal-Blouson-image.png"
+                },
+
+        {
+                    name: "Itaewon Relaxed Knit Polo",
+                    category: "T-Shirts",
+                    collection: "Weekend Edit",
+                    gender: "Men's",
+                    price: "₹1,699",
+                    image: "Itaewon-Relaxed-Knit-Polo-image.png"
+                },
+
+        {
+                    name: "Mapo Oversized Check Shirt",
+                    category: "Shirts",
+                    collection: "Weekend Edit",
+                    gender: "Men's",
+                    price: "₹1,799",
+                    image: "Mapo-Oversized-Check-Shirt-image.png"
+                },
+
+        {
+                    name: "Namsan Pleated Wide-Leg Pants",
+                    category: "Pants",
+                    collection: "Weekend Edit",
+                    gender: "Men's",
+                    price: "₹2,099",
+                    image: "Namsan-Pleated-Wide-Leg-Pants-image.png"
+                },
+
+        {
+                    name: "Seoul Charcoal Wide-Leg Trousers",
+                    category: "Trousers",
+                    collection: "Weekend Edit",
+                    gender: "Men's",
+                    price: "₹2,099",
+                    image: "Seoul-Charcoal-Wide-Leg-Trousers-image.png"
+                },
+
+        {
+                    name: "Jeju Sand Oversized Hoodie",
+                    category: "Hoodies",
+                    collection: "Weekend Edit",
+                    gender: "Men's",
+                    price: "₹1,899",
+                    image: "Jeju-Sand-Oversized-Hoodie-image.png"
+                },
+
+        {
+                    name: "Seoul Rose Ribbon Dress",
+                    category: "Dresses",
+                    collection: "Weekend Edit",
+                    gender: "Women's",
+                    price: "₹2,199",
+                    image: "Seoul-Rose-Ribbon-Dress-image.png"
+                },
+
+        {
+                    name: "Han River Cream Pleated Dress",
+                    category: "Dresses",
+                    collection: "Weekend Edit",
+                    gender: "Women's",
+                    price: "₹2,299",
+                    image: "Han-River-Cream-Pleated-Dress-image.png"
+                },
+
+        {
+                    name: "Busan Sky Wrap Dress",
+                    category: "Dresses",
+                    collection: "Weekend Edit",
+                    gender: "Women's",
+                    price: "₹2,099",
+                    image: "Busan-Sky-Wrap-Dress-image.png"
+                },
+
+        {
+                    name: "Hongdae Cropped Knit Set",
+                    category: "Sets",
+                    collection: "Weekend Edit",
+                    gender: "Women's",
+                    price: "₹2,399",
+                    image: "Hongdae-Cropped-Knit-Set-image.png"
+                },
+
+        {
+                    name: "Gangnam Satin Midi Dress",
+                    category: "Dresses",
+                    collection: "Weekend Edit",
+                    gender: "Women's",
+                    price: "₹2,499",
+                    image: "Gangnam-Satin-Midi-Dress-image.png"
+                },
+
+        {
+                    name: "Itaewon Soft Beige Cardigan Set",
+                    category: "Sets",
+                    collection: "Weekend Edit",
+                    gender: "Women's",
+                    price: "₹2,299",
+                    image: "Itaewon-Soft-Beige-Cardigan-Set-image.png"
+                },
+
+        {
+                    name: "Mapo Blue Oversized Shirt Dress",
+                    category: "Dresses",
+                    collection: "Weekend Edit",
+                    gender: "Women's",
+                    price: "₹2,199",
+                    image: "Mapo-Blue-Oversized-Shirt-Dress-image.png"
+                },
+
+        {
+                    name: "Namsan Pleated Mini Dress",
+                    category: "Dresses",
+                    collection: "Weekend Edit",
+                    gender: "Women's",
+                    price: "₹1,999",
+                    image: "Namsan-Pleated-Mini-Dress-image.png"
+                },
+
+        {
+                    name: "Jeju Ivory Linen Dress",
+                    category: "Dresses",
+                    collection: "Weekend Edit",
+                    gender: "Women's",
+                    price: "₹2,099",
+                    image: "Jeju-Ivory-Linen-Dress-image.png"
+                },
+
+        {
+                    name: "Seoul Dusty Pink Layered Skirt Set",
+                    category: "Sets",
+                    collection: "Weekend Edit",
+                    gender: "Women's",
+                    price: "₹2,399",
+                    image: "Seoul-Dusty-Pink-Layered-Skirt-Set-image.png"
+                }
+
+    ]
+
+},
+
+};
+
+
+
+const API_URL = "http://localhost:5000/api/products";
+let backendProducts = [];
+
+function normalizeBackendProduct(product) {
+    const rawPrice = product.price ?? 0;
+    const numericPrice = Number(
+        String(rawPrice).replace(/[₹,\s]/g, "")
+    );
+
+    return {
+        _id: product._id,
+        sourceKey: product.sourceKey || "",
+        name: product.name || "Untitled Product",
+        description: product.description || "",
+        category: product.category || "Other",
+        gender: product.gender || "",
+        collection: product.collection || "",
+        price: Number.isFinite(numericPrice)
+            ? "₹" + numericPrice.toLocaleString("en-IN")
+            : String(rawPrice),
+        image: product.image || "",
+        stock: product.stock ?? 0,
+        sizes: Array.isArray(product.sizes) ? product.sizes : []
+    };
+}
+
+function normalizeText(value) {
+    return String(value || "").trim().toLowerCase();
+}
+
+function isMenProduct(product) {
+    return ["men", "men's", "mens", "male"].includes(
+        normalizeText(product.gender)
+    );
+}
+
+function isWomenProduct(product) {
+    return ["women", "women's", "womens", "female"].includes(
+        normalizeText(product.gender)
+    );
+}
+
+
+
+function getProductImageKey(image) {
+    return String(image || "")
+        .split(/[?#]/)[0]
+        .replace(/\\/g, "/")
+        .split("/")
+        .pop()
+        .trim()
+        .toLowerCase();
+}
+
+function productMatches(existing, backend) {
+    const existingImage = getProductImageKey(existing.image);
+    const backendImage = getProductImageKey(backend.image);
+
+    if (
+        existingImage &&
+        backendImage &&
+        existingImage === backendImage
+    ) {
+        return true;
+    }
+
+    const existingName = normalizeText(existing.name);
+    const backendName = normalizeText(backend.name);
+
+    return Boolean(
+        existingName &&
+        backendName &&
+        existingName === backendName &&
+        (
+            !existing.category ||
+            !backend.category ||
+            normalizeText(existing.category) ===
+                normalizeText(backend.category)
+        )
+    );
+}
+
+function mergeProductsPreservingOrder(
+    originalProducts,
+    apiProducts,
+    shouldAppend
+) {
+    const usedBackendProducts = new Set();
+
+    // Keep every existing product in its original position.
+    const originalInOrder = originalProducts.map(original => {
+        const matchIndex = apiProducts.findIndex(
+            (backend, index) =>
+                !usedBackendProducts.has(index) &&
+                productMatches(original, backend)
+        );
+
+        if (matchIndex === -1) {
+            return original;
+        }
+
+        usedBackendProducts.add(matchIndex);
+
+        const backend = apiProducts[matchIndex];
+
+        // Update matching product details without moving the product.
+        return {
+            ...original,
+            ...backend,
+            name: backend.name || original.name,
+            category: backend.category || original.category,
+            collection: backend.collection || original.collection,
+            gender: backend.gender || original.gender,
+            price: backend.price || original.price,
+            image: backend.image || original.image,
+            description: backend.description || original.description || ""
+        };
+    });
+
+    // Append only genuinely new backend products.
+    const newProducts = apiProducts.filter(
+        (backend, index) =>
+            !usedBackendProducts.has(index) &&
+            shouldAppend(backend)
+    );
+
+    return [...originalInOrder, ...newProducts];
+}
+
+
+function productMatchKey(value) {
+    return normalizeText(value)
+        .replace(/\.(png|jpe?g|webp|gif)$/i, "")
+        .replace(/[^a-z0-9]+/g, "");
+}
+
+function syncBackendDetailsIntoOriginalLists() {
+    // Index backend records so existing storefront products can be updated in place.
+    const bySourceKey = new Map();
+    const byName = new Map();
+    const byImage = new Map();
+
+    backendProducts.forEach(function (product) {
+        if (product.sourceKey) bySourceKey.set(productMatchKey(product.sourceKey), product);
+        if (product.name) byName.set(productMatchKey(product.name), product);
+        if (product.image) byImage.set(productMatchKey(getProductImageKey(product.image)), product);
+    });
+
+    let matched = 0;
+    const seen = new Set();
+    const originalCatalog = [];
+
+    Object.keys(categoryData).forEach(function (sectionKey) {
+        const section = categoryData[sectionKey];
+        if (!section || !Array.isArray(section.products)) return;
+
+        section.products.forEach(function (original) {
+            originalCatalog.push(original);
+            const sourceKey = original.sourceKey ? bySourceKey.get(productMatchKey(original.sourceKey)) : null;
+            const nameMatch = byName.get(productMatchKey(original.name));
+            const imageMatch = byImage.get(productMatchKey(getProductImageKey(original.image)));
+            const backend = sourceKey || imageMatch || nameMatch;
+            if (!backend || seen.has(backend._id)) return;
+
+            seen.add(backend._id);
+            original._id = backend._id;
+            matched++;
+            if (backend.price) original.price = backend.price;
+            if (backend.image) original.image = backend.image;
+            if (backend.description) original.description = backend.description;
+            if (typeof backend.stock === "number") original.stock = backend.stock;
+            if (Array.isArray(backend.sizes) && backend.sizes.length) original.sizes = backend.sizes;
+            if (backend.sourceKey) original.sourceKey = backend.sourceKey;
+        });
+    });
+
+    // Add only backend products that are genuinely new to the original catalog
+    // to the end of New Arrivals. Existing products and their order stay untouched.
+    const arrivals = categoryData.new;
+    if (arrivals && Array.isArray(arrivals.products)) {
+        const alreadyInArrivals = new Set(
+            arrivals.products.map(product => product._id).filter(Boolean)
+        );
+        const newProducts = backendProducts.filter(function (backend) {
+            const alreadyMatchesOriginal = originalCatalog.some(function (original) {
+                return productMatches(original, backend);
+            });
+            return !alreadyMatchesOriginal &&
+                (!backend._id || !alreadyInArrivals.has(backend._id));
+        });
+        newProducts.forEach(function (product) {
+            arrivals.products.push({ ...product, _backendNewArrival: true });
+            if (product._id) alreadyInArrivals.add(product._id);
+        });
+        console.log("New backend products appended to New Arrivals:", newProducts.length);
+    }
+
+    console.log("PR FASHION backend products received:", backendProducts.length);
+    console.log("Existing storefront products synced:", matched);
+    console.log("Original products stay in their original order; new products are appended to New Arrivals.");
+}
+
+async function loadProductsFromBackend() {
+    try {
+        const response = await fetch(API_URL);
+        if (!response.ok) throw new Error("Products API returned " + response.status);
+
+        const result = await response.json();
+        const products = Array.isArray(result) ? result : result.products;
+        if (!Array.isArray(products)) throw new Error("Unexpected products API response.");
+
+        backendProducts = products.map(normalizeBackendProduct);
+        syncBackendDetailsIntoOriginalLists();
+    } catch (error) {
+        console.error("Could not load backend products:", error);
+        console.warn("Using original hardcoded storefront products unchanged.");
+    }
+}
+
+
+
+
+/* =========================================================
+   CLOSE PANELS
+   ========================================================= */
+
+function closePanels() {
+
+    searchPanel.classList.remove("open");
+
+    userPanel.classList.remove("open");
+
+    bagPanel.classList.remove("open");
+
+}
+
+
+/* =========================================================
+   MOBILE MENU
+   ========================================================= */
+
+menuBtn.addEventListener("click", function() {
+
+    navLinks.classList.toggle("open");
+
+    menuBtn.textContent =
+        navLinks.classList.contains("open")
+            ? "×"
+            : "☰";
+
+});
+
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+
+links.forEach(function(link) {
+
+    link.addEventListener("click", function(event) {
+
+        event.preventDefault();
+
+        const target =
+            link.getAttribute("data-target");
+
+        navLinks.classList.remove("open");
+
+        menuBtn.textContent = "☰";
+
+        closePanels();
+
+        showHome();
+
+        setTimeout(function() {
+
+            const section =
+                document.getElementById(target);
+
+            if (section) {
+
+                section.scrollIntoView({
+                    behavior: "smooth"
+                });
+
+            }
+
+        },50);
+
+    });
+
+});
+
+
+/* =========================================================
+   SEARCH
+   ========================================================= */
+
+searchBtn.addEventListener("click", function(event) {
+
+    event.stopPropagation();
+
+    userPanel.classList.remove("open");
+
+    bagPanel.classList.remove("open");
+
+    searchPanel.classList.toggle("open");
+
+    if (searchPanel.classList.contains("open")) {
+
+        searchInput.focus();
+
+    }
+
+});
+
+
+searchForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const query =
+        searchInput.value.trim().toLowerCase();
+
+
+    if (!query) {
+
+        searchMessage.textContent =
+            "Please enter something to search.";
+
+        return;
+
+    }
+
+
+    let found = [];
+
+
+    Object.values(categoryData).forEach(function(group) {
+
+        group.products.forEach(function(product) {
+
+            if (
+                product.name.toLowerCase().includes(query) ||
+                product.category.toLowerCase().includes(query)
+            ) {
+
+                found.push(product);
+
+            }
+
+        });
+
+    });
+
+
+    if (found.length > 0) {
+
+        searchMessage.textContent =
+            found.length +
+            " product(s) found for \"" +
+            searchInput.value +
+            "\".";
+
+    } else {
+
+        searchMessage.textContent =
+            "No products found for \"" +
+            searchInput.value +
+            "\".";
+
+    }
+
+});
+
+
+/* =========================================================
+   USER
+   ========================================================= */
+
+userBtn.addEventListener("click", function(event) {
+
+    event.stopPropagation();
+
+    searchPanel.classList.remove("open");
+
+    bagPanel.classList.remove("open");
+
+    userPanel.classList.toggle("open");
+
+});
+
+
+/* =========================================================
+   BAG
+   ========================================================= */
+
+bagBtn.addEventListener("click", function(event) {
+
+    event.stopPropagation();
+
+    searchPanel.classList.remove("open");
+
+    userPanel.classList.remove("open");
+
+    bagPanel.classList.toggle("open");
+
+});
+
+
+/* =========================================================
+   CLICK OUTSIDE
+   ========================================================= */
+
+document.addEventListener("click", function(event) {
+
+    const clickedInsideHeader =
+        event.target.closest("header");
+
+    const clickedInsidePanel =
+        event.target.closest(
+            ".search-panel, .mini-panel"
+        );
+
+
+    if (
+        !clickedInsideHeader &&
+        !clickedInsidePanel
+    ) {
+
+        closePanels();
+
+    }
+
+});
+
+
+/* =========================================================
+   SHOW HOME
+   ========================================================= */
+
+function showHome() {
+
+    homePage.style.display = "block";
+
+    categoryPage.classList.remove("show");
+
+    closePanels();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =========================================================
+   SHOW CATEGORY PAGE
+   ========================================================= */
+
+function showPage(type, initialFilter) {
+
+    const data =
+        categoryData[type];
+
+    if (!data) {
+        return;
+    }
+
+
+    homePage.style.display = "none";
+
+    categoryPage.classList.add("show");
+
+    closePanels();
+
+    navLinks.classList.remove("open");
+
+    menuBtn.textContent = "☰";
+
+
+    categoryTitle.textContent =
+        data.title;
+
+    categorySmallTitle.textContent =
+        "PR FASHION • COLLECTION";
+
+    categorySubtitle.textContent =
+        data.subtitle;
+
+
+    renderCategoryTabs(
+        type,
+        data,
+        initialFilter
+    );
+
+    let initialProducts = data.products;
+
+    if (initialFilter) {
+        initialProducts = filterCategoryProducts(
+            data,
+            initialFilter
+        );
+    }
+
+    renderProducts(
+        initialProducts
+    );
+
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =========================================================
+   CATEGORY TABS
+   ========================================================= */
+
+function filterCategoryProducts(data, category) {
+
+    if (category === "All") {
+        return data.products;
+    }
+
+    if (data.filterMode === "latest") {
+
+        if (category === "Men's" || category === "Women's") {
+
+            return data.products.filter(function(product) {
+                return product.gender === category;
+            });
+
+        }
+
+        return data.products.filter(function(product) {
+            return product.collection === category;
+        });
+
+    }
+
+    return data.products.filter(function(product) {
+        return product.category === category;
+    });
+
+}
+
+
+/* =========================================================
+   CATEGORY TABS
+   ========================================================= */
+
+function renderCategoryTabs(type,data,initialFilter) {
+
+    categoryTabs.innerHTML = "";
+
+    data.categories.forEach(function(category,index) {
+
+        const button =
+            document.createElement("button");
+
+        button.className =
+            "category-tab";
+
+        if (
+            (initialFilter && category === initialFilter) ||
+            (!initialFilter && index === 0)
+        ) {
+
+            button.classList.add("active");
+
+        }
+
+        button.textContent =
+            category;
+
+        button.addEventListener("click",function() {
+
+            document
+                .querySelectorAll(".category-tab")
+                .forEach(function(tab) {
+
+                    tab.classList.remove("active");
+
+                });
+
+            button.classList.add("active");
+
+            renderProducts(
+                filterCategoryProducts(
+                    data,
+                    category
+                )
+            );
+
+        });
+
+        categoryTabs.appendChild(button);
+
+    });
+
+}
+
+
+/* =========================================================
+   RENDER PRODUCTS
+   ========================================================= */
+
+function renderProducts(products) {
+
+    productGrid.innerHTML = "";
+
+
+    if (products.length === 0) {
+
+        productGrid.innerHTML = `
+
+            <p style="
+                grid-column:1/-1;
+                text-align:center;
+                color:#9ca3b7;
+                padding:50px;
+            ">
+
+                No products available.
+
+            </p>
+
+        `;
+
+        return;
+
+    }
+
+
+    products.forEach(function(product) {
+
+
+        const card =
+            document.createElement("article");
+
+
+        card.className =
+            "product-card";
+
+
+        card.innerHTML = `
+
+            <div class="product-image">
+
+                <img
+                    src="${product.image || ''}"
+                    alt="${escapeQuotes(product.name)}"
+                    loading="lazy"
+                    onerror="this.style.display='none';"
+                >
+
+            </div>
+
+
+            <div class="product-info">
+
+                <div class="product-category">
+
+                    ${product.collection
+                        ? product.collection + " • " + product.category
+                        : product.category}
+
+                </div>
+
+
+                <div class="product-name">
+
+                    ${product.name}
+
+                </div>
+
+
+                <div class="product-bottom">
+
+                    <div class="product-price">
+
+                        ${product.price}
+
+                    </div>
+
+
+                    <button
+                        class="add-btn"
+                        onclick="addToBag(
+                            '${escapeQuotes(product.name)}',
+                            '${escapeQuotes(product.price)}',
+                            '${product._id || ""}',
+                            ${Number(product.stock ?? 0)}
+                        )">
+
+                        ADD TO BAG
+
+                    </button>
+                    <button class="add-btn" style="margin-left:6px;background:transparent;border:1px solid #8b5cf6;color:#a78bfa" onclick="toggleWishlist('${product._id || ""}')">♡ WISHLIST</button>
+
+                </div>
+
+            </div>
+
+        `;
+
+
+        productGrid.appendChild(card);
+
+    });
+
+}
+
+
+/* =========================================================
+   ESCAPE QUOTES
+   ========================================================= */
+
+function escapeQuotes(text) {
+
+    return text
+        .replace(/'/g,"\\'")
+        .replace(/"/g,"&quot;");
+
+}
+
+
+/* =========================================================
+   ADD TO BAG
+   ========================================================= */
+
+function addToBag(name,price,id,stock) {
+    if (!id) { alert("This product is not connected to backend stock yet. Please refresh after backend sync."); return; }
+    if (Number(stock) < 1) { alert("Sorry, this product is out of stock."); return; }
+    const existing = cartProducts.find(item => item.productId === id);
+    if (existing) {
+        if (existing.quantity >= Number(stock)) { alert("Only " + stock + " item(s) are available."); return; }
+        existing.quantity++;
+    } else {
+        cartProducts.push({productId:id,name:name,priceText:price,price:Number(String(price).replace(/[₹,\\s]/g,"")),quantity:1,stock:Number(stock)});
+    }
+    cartItems = cartProducts.reduce((n,item)=>n+item.quantity,0);
+    cartCount.textContent=cartItems;
+    try { localStorage.setItem("prfashion_cart",JSON.stringify(cartProducts)); } catch {}
+    updateBag();
+    bagPanel.classList.add("open");
+    searchPanel.classList.remove("open");
+    userPanel.classList.remove("open");
+}
+function updateBag() {
+    cartItems=cartProducts.reduce((n,item)=>n+item.quantity,0);
+    cartCount.textContent=cartItems;
+    bagItems.innerHTML="";
+    if (!cartProducts.length) {
+        bagItems.innerHTML='<div class="empty-bag">Your bag is empty.</div>';
+        return;
+    }
+    cartProducts.forEach((item,index)=>{
+        const row=document.createElement("div");
+        row.className="bag-item";
+        const name=document.createElement("span");
+        name.textContent=item.name+" × "+item.quantity;
+        const price=document.createElement("span");
+        price.textContent="₹"+(item.price*item.quantity).toLocaleString("en-IN");
+        const minus=document.createElement("button"); minus.className="add-btn"; minus.textContent="−"; minus.onclick=()=>changeCartQty(index,-1);
+        const plus=document.createElement("button"); plus.className="add-btn"; plus.textContent="+"; plus.onclick=()=>changeCartQty(index,1);
+        const remove=document.createElement("button"); remove.className="add-btn"; remove.textContent="REMOVE"; remove.onclick=()=>{cartProducts.splice(index,1);persistCart();updateBag();};
+        row.append(name,price,minus,plus,remove); bagItems.appendChild(row);
+    });
+    const total=document.createElement("div");
+    total.style.cssText="margin-top:18px;font-size:12px;letter-spacing:1px;color:#a78bfa";
+    total.textContent="TOTAL: ₹"+cartProducts.reduce((sum,item)=>sum+item.price*item.quantity,0).toLocaleString("en-IN");
+    bagItems.appendChild(total);
+    const checkout=document.createElement("button"); checkout.className="add-btn"; checkout.style.marginTop="14px"; checkout.textContent="CHECKOUT"; checkout.onclick=openCheckout; bagItems.appendChild(checkout);
+}
+function changeCartQty(index,delta) {
+    const item=cartProducts[index]; if(!item)return;
+    if(delta>0 && item.quantity>=item.stock){alert("Only "+item.stock+" item(s) are available.");return;}
+    item.quantity+=delta; if(item.quantity<1)cartProducts.splice(index,1); persistCart(); updateBag();
+}
+function persistCart(){cartItems=cartProducts.reduce((n,item)=>n+item.quantity,0);try{localStorage.setItem("prfashion_cart",JSON.stringify(cartProducts));}catch{}}
+const CUSTOMER_TOKEN_KEY="prfashion_customer_token";
+let customerToken=localStorage.getItem(CUSTOMER_TOKEN_KEY)||"";
+async function customerApi(path,options={}) {
+ const response=await fetch(API_URL.replace(/\/products$/,"")+path,{...options,headers:{...(options.body?{"Content-Type":"application/json"}:{}),...(customerToken?{Authorization:"Bearer "+customerToken}:{}),...(options.headers||{})}});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(data.message||"Request failed"); return data;
+}
+function openCustomerAuth(){ window.location.href = "login.html?next=" + encodeURIComponent(window.location.href); }
+async function customerAuthSubmit(event){
+ event.preventDefault();const mode=document.getElementById("authMode").value;
+ const payload={email:document.getElementById("authEmail").value.trim(),password:document.getElementById("authPassword").value};
+ if(mode==="register")payload.name=document.getElementById("authName").value.trim();
+ try{const data=await customerApi(mode==="register"?"/auth/register":"/auth/login",{method:"POST",body:JSON.stringify(payload)});customerToken=data.token;localStorage.setItem(CUSTOMER_TOKEN_KEY,customerToken);document.getElementById("customerAuthModal").style.display="none";alert("Welcome to PR FASHION, "+data.user.name+"!");}
+ catch(e){document.getElementById("customerAuthMessage").textContent=e.message;}
+}
+async function toggleWishlist(productId){
+ if(!customerToken){openCustomerAuth();alert("Please sign in to save products to your wishlist.");return;}
+ if(!productId){alert("This product is not connected to the backend yet.");return;}
+ try{const data=await customerApi("/wishlist/"+encodeURIComponent(productId),{method:"POST",body:JSON.stringify({})});alert(data.message);}
+ catch(e){alert(e.message);}
+}
+async function showWishlist(){
+ if(!customerToken){openCustomerAuth();return;}
+ const page=document.getElementById("wishlistPage");
+ page.style.display="block"; document.body.style.overflow="hidden";
+ const grid=document.getElementById("wishlistGrid"), status=document.getElementById("wishlistStatus");
+ grid.innerHTML="";status.textContent="Loading your saved styles…";
+ try{
+  const data=await customerApi("/wishlist"), products=data.products||[];
+  status.textContent=products.length?products.length+" saved item"+(products.length===1?"":"s"):"";
+  if(!products.length){grid.innerHTML='<div class="wish-empty"><strong>Your wishlist is waiting.</strong>Tap the heart on any product to save a style you love.<br><br><button class="wish-add" onclick="closeWishlistPage()">EXPLORE COLLECTIONS</button></div>';return;}
+  grid.innerHTML=products.map(p=>{const id=String(p._id||"");const img=p.image||p.imageUrl||"";const price=Number(p.price||0);const stock=Number(p.stock||0);return `<article class="wish-card"><img src="${escapeHtml(img)}" alt="${escapeHtml(p.name||'Saved product')}" onerror="this.style.visibility='hidden'"><div class="wish-info"><h3 class="wish-name">${escapeHtml(p.name||'PR FASHION product')}</h3><div class="wish-price">₹${price.toLocaleString('en-IN')}</div><div class="wish-actions"><button class="wish-add" ${stock<1?'disabled style="opacity:.5"':''} onclick="addWishlistItemToBag('${id}','${escapeQuotes(p.name||'Product')}','${price}',${stock})">${stock<1?'OUT OF STOCK':'ADD TO BAG'}</button><button class="wish-remove" onclick="removeWishlistItem('${id}')">REMOVE ♡</button></div></div></article>`;}).join("");
+ }catch(e){status.textContent=e.message||"Could not load wishlist.";}
+}
+function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function closeWishlistPage(){document.getElementById("wishlistPage").style.display="none";document.body.style.overflow="";}
+async function removeWishlistItem(id){try{await customerApi("/wishlist/"+encodeURIComponent(id),{method:"DELETE"});showWishlist();}catch(e){alert(e.message);}}
+function addWishlistItemToBag(id,name,price,stock){addToBag(name,String(price),id,stock);}
+
+async function cancelCustomerOrder(orderId){
+ if(!orderId)return;
+ if(!confirm("Cancel this order? This action cannot be undone."))return;
+ try{const result=await customerApi(`/orders/${orderId}/cancel`,{method:"POST"});alert(result.message||"Order cancelled.");await openMyOrders();}
+ catch(error){alert(error.message||"Could not cancel this order.");}
+}
+async function showMyOrders(){
+ if(!customerToken){openCustomerAuth();return;}
+ let page=document.getElementById("myOrdersPage");
+ if(!page){
+  page=document.createElement("section");page.id="myOrdersPage";
+  page.style.cssText="display:none;position:fixed;inset:0;z-index:10001;overflow:auto;background:#080B18;color:#fff;padding:24px;font-family:inherit";
+  page.innerHTML='<div style="max-width:1050px;margin:auto"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #292d42;padding:12px 0 22px"><div><div style="color:#9b8aff;letter-spacing:3px;font-size:12px">PR FASHION / ACCOUNT</div><h2 style="margin:8px 0">My Orders</h2><p style="color:#a8adc3;margin:0">Track your order from placement to delivery.</p></div><button onclick="closeMyOrders()" style="background:#8B5CF6;color:white;border:0;padding:12px 18px;border-radius:8px;cursor:pointer">CLOSE ✕</button></div><div id="myOrdersStatus" style="padding:24px 0;color:#b8bdd1">Loading your orders…</div><div id="myOrdersGrid" style="display:grid;gap:16px"></div></div>';
+  document.body.appendChild(page);
+ }
+ page.style.display="block";document.body.style.overflow="hidden";
+ const statusEl=document.getElementById("myOrdersStatus"),grid=document.getElementById("myOrdersGrid");
+ statusEl.textContent="Loading your orders…";grid.innerHTML="";
+ try{
+  const data=await customerApi("/orders/mine"),orders=data.orders||[];
+  if(!orders.length){statusEl.textContent="";grid.innerHTML='<div style="padding:40px 20px;text-align:center;border:1px solid #292d42;border-radius:14px"><h3>No orders yet</h3><p style="color:#a8adc3">Your next favourite look is waiting.</p><button onclick="closeMyOrders()" style="background:#8B5CF6;color:white;border:0;border-radius:8px;padding:12px 18px">CONTINUE SHOPPING</button></div>';return;}
+  statusEl.textContent=orders.length+" order"+(orders.length===1?"":"s");
+  const labels={placed:"Order placed",confirmed:"Confirmed",processing:"Processing",shipped:"Shipped",out_for_delivery:"Out for delivery",delivered:"Delivered",cancelled:"Cancelled"};
+  grid.innerHTML=orders.map(o=>{
+   const steps=["placed","confirmed","processing","shipped","out_for_delivery","delivered"],idx=steps.indexOf(o.status);
+   const progress=o.status==="cancelled"?'<div style="color:#fca5a5;font-weight:700">ORDER CANCELLED</div>':`<div style="display:flex;gap:5px;margin:16px 0">${steps.map((st,i)=>`<div title="${labels[st]}" style="height:5px;flex:1;border-radius:8px;background:${i<=idx?"#8B5CF6":"#292d42"}"></div>`).join("")}</div><div style="display:flex;justify-content:space-between;gap:8px;color:#a8adc3;font-size:11px"><span>Placed</span><span>Processing</span><span>Shipped</span><span>Delivered</span></div>`;
+   const items=(o.items||[]).map(it=>`<div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;color:#d9dbea"><span>${escapeHtml(it.name||"Product")} × ${Number(it.quantity||1)}</span><span>₹${(Number(it.price||0)*Number(it.quantity||1)).toLocaleString("en-IN")}</span></div>`).join("");
+   return `<article style="border:1px solid #292d42;background:#0e1224;border-radius:14px;padding:20px"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><div style="color:#9b8aff;font-size:12px;letter-spacing:1px">${escapeHtml(o.orderNumber||o._id)}</div><h3 style="margin:8px 0">${labels[o.status]||escapeHtml(o.status)}</h3><div style="color:#a8adc3;font-size:13px">${new Date(o.createdAt).toLocaleString("en-IN")}</div></div><div style="text-align:right"><strong style="font-size:20px">₹${Number(o.total||0).toLocaleString("en-IN")}</strong><div style="color:#a8adc3;font-size:12px;margin-top:5px">CASH ON DELIVERY · PAYMENT ${escapeHtml(String(o.paymentStatus||"pending").toUpperCase())}</div></div></div>${progress}<div style="border-top:1px solid #292d42;margin-top:16px;padding-top:10px">${items}</div><div style="color:#a8adc3;font-size:13px;margin-top:12px">Deliver to: ${escapeHtml(o.customer?.address||"")} ${escapeHtml(o.customer?.city||"")} ${escapeHtml(o.customer?.postalCode||"")}</div>${["placed","confirmed"].includes(o.status)?`<div style="display:flex;justify-content:flex-end;margin-top:16px"><button type="button" onclick="cancelCustomerOrder('${o._id}')" style="background:transparent;border:1px solid #ef4444;color:#fca5a5;border-radius:8px;padding:10px 16px;cursor:pointer;font-weight:700">CANCEL ORDER</button></div>`:""}</article>`;
+  }).join("");
+ }catch(e){statusEl.textContent=e.message||"Could not load your orders.";}
+}
+function closeMyOrders(){const page=document.getElementById("myOrdersPage");if(page)page.style.display="none";document.body.style.overflow="";}
+function customerLogout(){customerToken="";localStorage.removeItem(CUSTOMER_TOKEN_KEY);alert("You are signed out.");}
+function openCheckout(){
+ if(!cartProducts.length){alert("Your cart is empty.");return;}
+ if(!customerToken){openCustomerAuth();alert("Please sign in or create an account before checkout.");return;}
+ document.getElementById("checkoutModal").style.display="flex";
+}
+async function submitCheckout(event){
+ event.preventDefault();
+ const customer={name:document.getElementById("deliveryName").value.trim(),phone:document.getElementById("deliveryPhone").value.trim(),address:document.getElementById("deliveryAddress").value.trim(),city:document.getElementById("deliveryCity").value.trim(),postalCode:document.getElementById("deliveryPostal").value.trim()};
+ const paymentMethod=document.getElementById("paymentMethod").value;
+ try{
+  const data=await customerApi("/orders",{method:"POST",body:JSON.stringify({items:cartProducts.map(i=>({productId:i.productId,quantity:i.quantity})),customer,paymentMethod})});
+  cartProducts=[];persistCart();updateBag();document.getElementById("checkoutModal").style.display="none";
+  alert(data.message+" Order ID: "+data.order._id);
+  await loadProductsFromBackend();
+ }catch(e){alert(e.message);}
+}
+window.addEventListener("DOMContentLoaded",()=>{
+ try{const saved=JSON.parse(localStorage.getItem("prfashion_cart")||"[]");if(Array.isArray(saved))cartProducts=saved.filter(i=>i.productId&&i.quantity>0);}catch{}
+ updateBag();
+ const mode=document.getElementById("authMode");if(mode)mode.addEventListener("change",()=>{document.getElementById("authNameWrap").style.display=mode.value==="register"?"block":"none";});
+});
+
+
+/* =========================================================
+   CONTACT FORM
+   ========================================================= */
+
+function sendMessage(event) {
+
+    event.preventDefault();
+
+    alert(
+        "Thank you! Your message has been received."
+    );
+
+    event.target.reset();
+
+}
+
+
+/* =========================================================
+   ACTIVE NAV + SCROLL INDICATOR
+   ========================================================= */
+
+const scrollDown =
+    document.querySelector(".scroll-down");
+
+
+window.addEventListener("scroll",function() {
+
+
+    if (window.scrollY > 50) {
+
+        scrollDown.classList.add("hide");
+
+    } else {
+
+        scrollDown.classList.remove("hide");
+
+    }
+
+
+    if (
+        categoryPage.classList.contains("show")
+    ) {
+
+        links.forEach(function(link) {
+
+            link.classList.remove("active");
+
+        });
+
+        return;
+
+    }
+
+
+    const sections =
+        document.querySelectorAll(
+            "#homePage section[id]"
+        );
+
+
+    const scrollPosition =
+        window.scrollY + 160;
+
+
+    sections.forEach(function(section) {
+
+        const top =
+            section.offsetTop;
+
+        const height =
+            section.offsetHeight;
+
+        const id =
+            section.getAttribute("id");
+
+
+        if (
+            scrollPosition >= top &&
+            scrollPosition < top + height
+        ) {
+
+
+            links.forEach(function(link) {
+
+                link.classList.remove("active");
+
+            });
+
+
+            const activeLink =
+                document.querySelector(
+                    '.nav-links a[data-target="' +
+                    id +
+                    '"]'
+                );
+
+
+            if (activeLink) {
+
+                activeLink.classList.add("active");
+
+            }
+
+        }
+
+    });
+
+});
+
+
+/* =========================================================
+   INITIAL LOAD
+   ========================================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        const homeLink =
+            document.querySelector(
+                '.nav-links a[data-target="home"]'
+            );
+
+        if (homeLink) {
+
+            homeLink.classList.add("active");
+
+        }
+
+    }
+);
+
+loadProductsFromBackend();
+
+</script>
+
+
+<section id="wishlistPage" aria-label="My wishlist" style="display:none;position:fixed;inset:0;z-index:9998;background:#080b18;color:#f5f3ff;overflow:auto;padding:clamp(18px,4vw,54px);">
+ <div style="max-width:1280px;margin:auto"><div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:22px;margin-bottom:28px"><div><div style="font-size:11px;letter-spacing:.28em;color:#a78bfa">PR FASHION</div><h1 style="font:400 clamp(32px,5vw,54px) Georgia,serif;margin:10px 0 4px">My Wishlist <span style="color:#a78bfa">♡</span></h1><p style="margin:0;color:#9ca3b7;font-size:13px">Your saved styles, all in one place.</p></div><button class="add-btn" onclick="closeWishlistPage()" style="background:transparent;border:1px solid #8b5cf6;color:#a78bfa;padding:12px 18px">← CONTINUE SHOPPING</button></div><div id="wishlistStatus" style="color:#a78bfa;margin:18px 0"></div><div id="wishlistGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:22px"></div></div>
+</section>
+<style>
+#wishlistGrid .wish-card{background:#111;border:1px solid #302a20;min-width:0;overflow:hidden}#wishlistGrid .wish-card img{width:100%;height:280px;object-fit:cover;display:block;background:#191919}#wishlistGrid .wish-info{padding:16px}#wishlistGrid .wish-name{font-size:14px;margin:0 0 10px;color:#f8f5ef}#wishlistGrid .wish-price{color:#a78bfa;margin-bottom:14px;font-weight:600}#wishlistGrid .wish-actions{display:flex;gap:8px;flex-wrap:wrap}#wishlistGrid .wish-actions button{flex:1;min-width:90px;padding:11px 8px;font-size:10px;letter-spacing:.08em;cursor:pointer}#wishlistGrid .wish-remove{background:transparent;border:1px solid #65502b;color:#a78bfa}#wishlistGrid .wish-add{background:linear-gradient(100deg,#b68b3d,#e2c47f);border:0;color:#100d07;font-weight:700}#wishlistGrid .wish-empty{grid-column:1/-1;text-align:center;border:1px dashed #55472e;padding:58px 18px;color:#9ca3b7}#wishlistGrid .wish-empty strong{display:block;font:400 28px Georgia,serif;color:#a78bfa;margin-bottom:12px}
+</style>
+<div id="customerAuthModal" style="display:none;position:fixed;inset:0;z-index:9999;background:#000c;align-items:center;justify-content:center;padding:20px">
+ <form onsubmit="customerAuthSubmit(event)" style="background:#15151d;border:1px solid #393044;padding:24px;border-radius:14px;width:min(440px,100%);color:#fff">
+  <h2>PR FASHION ACCOUNT</h2><label>Action</label><select id="authMode"><option value="login">Sign in</option><option value="register">Create account</option></select>
+  <div id="authNameWrap" style="display:none"><label>Full name</label><input id="authName" autocomplete="name"></div>
+  <label>Email</label><input id="authEmail" type="email" required autocomplete="email">
+  <label>Password (minimum 8 characters)</label><input id="authPassword" type="password" minlength="8" required autocomplete="current-password">
+  <p id="customerAuthMessage" role="status" style="color:#c4b5fd"></p>
+  <button class="add-btn" type="submit">CONTINUE</button>
+  <button class="add-btn" type="button" onclick="document.getElementById('customerAuthModal').style.display='none'" style="margin-left:8px">CLOSE</button>
+ </form>
+</div>
+<div id="checkoutModal" style="display:none;position:fixed;inset:0;z-index:9998;background:#000c;align-items:center;justify-content:center;padding:20px;overflow:auto">
+ <form onsubmit="submitCheckout(event)" style="background:#15151d;border:1px solid #393044;padding:24px;border-radius:14px;width:min(520px,100%);color:#fff;max-height:90vh;overflow:auto">
+  <h2>CHECKOUT</h2><label>Full name</label><input id="deliveryName" required>
+  <label>Phone</label><input id="deliveryPhone" required pattern="[0-9+ ()-]{8,20}">
+  <label>Delivery address</label><textarea id="deliveryAddress" required rows="2"></textarea>
+  <label>City</label><input id="deliveryCity" required>
+  <label>Postal code</label><input id="deliveryPostal" required pattern="[0-9A-Za-z -]{4,10}">
+  <label>Payment method</label><select id="paymentMethod"><option value="cod">Cash on Delivery</option><option value="online" disabled>Online payment — not configured yet</option></select>
+  <p style="color:#c4b5fd;font-size:12px">Online payment is not active yet. COD is currently available.</p>
+  <button class="add-btn" type="submit">PLACE ORDER</button>
+  <button class="add-btn" type="button" onclick="document.getElementById('checkoutModal').style.display='none'" style="margin-left:8px">CANCEL</button>
+ </form>
+</div>
+
+</body>
+</html>
